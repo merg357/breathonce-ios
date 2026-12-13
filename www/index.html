@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BreathOnce: Breathwork Timer</title>
+<style>
+/* Mergify Design Standard v1 tokens (kit/web/tokens.css) — values only;
+   per-app accent seed: calm teal stays the fleet primary. */
+:root{
+  --bg:#0b1017; --surface:#111927; --surface-1:#16202f; --surface-2:#1b2839; --surface-3:#22334a;
+  --on-surface:#e6eef7; --on-variant:#9db0c5; --outline:#2c3e55;
+  --primary:#2dd4bf; --primary-ink:#062a26; --primary-dim:rgba(45,212,191,.14);
+  --accent-grad:linear-gradient(135deg,#14b8a6,#2dd4bf 55%,#67e8f9);
+  --success:#34d399; --warning:#fbbf24;
+  --danger:#f87171; --danger-dim:rgba(248,113,113,.13); --danger-solid:#d13438; --danger-solid-ink:#ffffff;
+  --scrim:rgba(3,7,12,.62);
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:20px; --sp-6:24px; --sp-8:32px; --sp-10:40px;
+  --page-pad:var(--sp-4); --tap-min:44px;
+  --r-xs:4px; --r-sm:8px; --r-md:12px; --r-lg:16px; --r-xl:20px; --r-2xl:28px; --r-full:999px;
+  --el-1:0 1px 2px rgba(0,0,0,.35),0 1px 6px rgba(0,0,0,.22);
+  --el-2:0 4px 10px rgba(0,0,0,.38),0 2px 4px rgba(0,0,0,.25);
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --fs-display:28px; --lh-display:34px; --fs-title:20px; --lh-title:26px;
+  --fs-heading:16px; --lh-heading:22px; --fs-body:15px; --lh-body:21px;
+  --fs-label:13px; --lh-label:18px; --fs-caption:12px; --lh-caption:16px;
+  --dur-1:90ms; --dur-2:160ms; --dur-3:240ms; --dur-4:320ms; --dur-5:480ms;
+  --ease-standard:cubic-bezier(0.2,0,0,1); --ease-emph-decelerate:cubic-bezier(0.05,0.7,0.1,1);
+  --ease-spring:cubic-bezier(0.34,1.35,0.44,1);
+  --nav-h:64px; --sat:0px; --sab:0px;
+}
+[data-theme="light"]{
+  --bg:#f4f7fa; --surface:#ffffff; --surface-1:#eef3f8; --surface-2:#e5edf4; --surface-3:#d9e4ef;
+  --on-surface:#12202f; --on-variant:#4d627a; --outline:#c3d2e0;
+  --primary:#0d9488; --primary-ink:#ffffff; --primary-dim:rgba(13,148,136,.12);
+  --scrim:rgba(18,32,47,.45);
+  --el-1:0 1px 2px rgba(18,32,47,.08),0 1px 6px rgba(18,32,47,.06);
+  --el-2:0 4px 10px rgba(18,32,47,.1),0 2px 4px rgba(18,32,47,.07);
+}
+*{box-sizing:border-box; margin:0; padding:0}
+html{scrollbar-color:var(--surface-3) var(--bg)}
+body{background:var(--bg); color:var(--on-surface); font-family:var(--font);
+  font-size:var(--fs-body); line-height:var(--lh-body); -webkit-tap-highlight-color:transparent;
+  padding-bottom:calc(var(--nav-h) + var(--sab) + 12px)}
+button{font-family:inherit; cursor:pointer}
+input,select{font-family:inherit}
+.view{display:none; padding:calc(var(--sat) + 14px) var(--page-pad) 8px; max-width:640px; margin:0 auto}
+.view.on{display:block; animation:vin var(--dur-3) var(--ease-standard)}
+@keyframes vin{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none}}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001s !important; transition-duration:.001s !important}
+}
+/* header / hero */
+.brand{display:flex; align-items:center; gap:12px; margin:6px 0 4px}
+.mark{width:52px; height:52px; flex:0 0 52px}
+.brand h1{font-size:24px; line-height:30px; font-weight:700; letter-spacing:.2px}
+.brand .sub{color:var(--on-variant); font-size:var(--fs-label); line-height:var(--lh-label)}
+.hero{background:var(--surface); border:1px solid var(--outline); border-radius:var(--r-2xl);
+  padding:22px 20px; margin:14px 0; box-shadow:var(--el-2); position:relative; overflow:hidden}
+.hero::before{content:""; position:absolute; inset:-40% -20% auto auto; width:280px; height:280px;
+  border-radius:50%; background:radial-gradient(circle, rgba(45,212,191,.22), transparent 65%)}
+.hero h2{font-size:var(--fs-display); line-height:var(--lh-display); font-weight:700; margin-bottom:8px; position:relative}
+.hero p{color:var(--on-variant); position:relative}
+.card{background:var(--surface); border:1px solid var(--outline); border-radius:var(--r-lg);
+  padding:16px; margin:12px 0; box-shadow:var(--el-1)}
+.card h3{font-size:var(--fs-heading); line-height:var(--lh-heading); margin-bottom:6px}
+.card p{color:var(--on-variant)}
+.card p + p{margin-top:8px}
+.sec{font-size:var(--fs-label); font-weight:700; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--on-variant); margin:22px 0 8px}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:var(--tap-min);
+  padding:10px 18px; border-radius:var(--r-full); border:1px solid var(--outline);
+  background:var(--surface-2); color:var(--on-surface); font-size:var(--fs-body); font-weight:600;
+  transition:transform var(--dur-1) var(--ease-standard), background var(--dur-2)}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--accent-grad); color:var(--primary-ink); border-color:transparent}
+.btn.block{display:flex; width:100%}
+.btn.danger{background:var(--danger-dim); color:var(--danger); border-color:transparent}
+.btn:disabled{opacity:.45; cursor:default}
+.btn.sm{min-height:38px; padding:6px 14px; font-size:var(--fs-label)}
+.chiprow{display:flex; flex-wrap:wrap; gap:8px; margin:8px 0}
+.chip{min-height:40px; padding:8px 14px; border-radius:var(--r-full); border:1px solid var(--outline);
+  background:var(--surface-1); color:var(--on-surface); font-size:var(--fs-label); font-weight:600}
+.chip.sel{background:var(--primary-dim); border-color:var(--primary); color:var(--primary)}
+/* pattern cards */
+.pat{display:flex; gap:12px; align-items:flex-start; width:100%; text-align:left;
+  background:var(--surface); border:1px solid var(--outline); border-radius:var(--r-lg);
+  padding:14px 16px; margin:10px 0; color:var(--on-surface); box-shadow:var(--el-1)}
+.pat.sel{border-color:var(--primary); background:var(--surface-1)}
+.pat .dot{width:44px; height:44px; flex:0 0 44px; border-radius:50%;
+  border:2px solid var(--primary); display:flex; align-items:center; justify-content:center;
+  font-size:12px; font-weight:700; color:var(--primary)}
+.pat h4{font-size:var(--fs-heading); line-height:var(--lh-heading)}
+.pat .meta{color:var(--on-variant); font-size:var(--fs-label)}
+.phases{display:flex; gap:6px; flex-wrap:wrap; margin-top:6px}
+.ph{font-size:var(--fs-caption); background:var(--surface-2); border-radius:var(--r-full);
+  padding:3px 9px; color:var(--on-variant); font-weight:600}
+.ph b{color:var(--on-surface)}
+.protag{font-size:10px; font-weight:800; letter-spacing:.08em; background:var(--warning); color:#231a00;
+  border-radius:var(--r-full); padding:2px 7px; vertical-align:2px; margin-left:6px}
+.freetag{font-size:10px; font-weight:800; letter-spacing:.08em; background:var(--primary-dim); color:var(--primary);
+  border-radius:var(--r-full); padding:2px 7px; vertical-align:2px; margin-left:6px}
+/* player */
+.stage{display:flex; flex-direction:column; align-items:center; padding-top:10px}
+.orbwrap{width:min(72vw,300px); height:min(72vw,300px); position:relative; margin:18px 0 6px}
+.orbring{position:absolute; inset:0; border-radius:50%; border:2px solid var(--outline)}
+.orb{position:absolute; inset:14%; border-radius:50%; background:radial-gradient(circle at 38% 34%, #67e8f9, #14b8a6 58%, #0f766e);
+  box-shadow:0 0 60px rgba(45,212,191,.35); transform:scale(1); will-change:transform}
+.orbcore{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center}
+.orbcore .phase{font-size:24px; font-weight:700; text-shadow:0 1px 8px rgba(0,0,0,.45); color:#f2fffc}
+.orbcore .count{font-size:44px; font-weight:800; line-height:1; text-shadow:0 1px 10px rgba(0,0,0,.5); color:#f2fffc}
+.orbcore .cyc{font-size:var(--fs-label); color:#e6fffa; text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.prog{width:100%; height:6px; border-radius:var(--r-full); background:var(--surface-2); overflow:hidden; margin:14px 0 4px}
+.prog i{display:block; height:100%; width:0%; background:var(--accent-grad); border-radius:var(--r-full)}
+.stage .elapsed{color:var(--on-variant); font-size:var(--fs-label)}
+.pcontrols{display:flex; gap:10px; margin-top:16px; flex-wrap:wrap; justify-content:center}
+/* nav */
+.tabbar{position:fixed; left:0; right:0; bottom:0; height:calc(var(--nav-h) + var(--sab));
+  padding-bottom:var(--sab); background:var(--surface); border-top:1px solid var(--outline);
+  display:flex; z-index:40}
+.tabbar button{flex:1; background:none; border:0; color:var(--on-variant); font-size:11px; font-weight:700;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; min-height:var(--nav-h)}
+.tabbar button svg{width:23px; height:23px}
+.tabbar button.sel{color:var(--primary)}
+.backbar{display:flex; align-items:center; margin-bottom:6px}
+.backbtn{display:inline-flex; align-items:center; gap:2px; min-height:var(--tap-min); padding:6px 12px 6px 4px;
+  background:none; border:0; color:var(--primary); font-size:var(--fs-body); font-weight:700}
+.backbtn svg{width:22px; height:22px}
+/* lists, rows, forms */
+.row{display:flex; align-items:center; gap:12px; width:100%; text-align:left; background:var(--surface);
+  border:1px solid var(--outline); border-radius:var(--r-lg); padding:14px 16px; margin:8px 0; color:var(--on-surface)}
+.row .grow{flex:1; min-width:0}
+.row .meta{color:var(--on-variant); font-size:var(--fs-label)}
+.row svg.chev{width:20px; height:20px; color:var(--on-variant); flex:0 0 20px}
+.sess{display:flex; gap:12px; align-items:center; background:var(--surface); border:1px solid var(--outline);
+  border-radius:var(--r-lg); padding:12px 14px; margin:8px 0}
+.sess .grow{flex:1; min-width:0}
+.sess .meta{color:var(--on-variant); font-size:var(--fs-label)}
+.iconbtn{min-width:44px; min-height:44px; display:inline-flex; align-items:center; justify-content:center;
+  background:none; border:0; color:var(--on-variant); border-radius:var(--r-md)}
+.iconbtn svg{width:20px; height:20px}
+.statgrid{display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin:12px 0}
+.stat{background:var(--surface); border:1px solid var(--outline); border-radius:var(--r-lg); padding:12px 10px; text-align:center}
+.stat .n{font-size:22px; font-weight:800}
+.stat .l{font-size:11px; color:var(--on-variant); font-weight:700; letter-spacing:.04em; text-transform:uppercase}
+.bars{display:flex; align-items:flex-end; gap:4px; height:110px; margin:10px 0 4px}
+.bars .b{flex:1; background:var(--surface-3); border-radius:4px 4px 0 0; position:relative; min-height:3px}
+.bars .b.hot{background:var(--primary)}
+.barlabels{display:flex; gap:4px}
+.barlabels span{flex:1; text-align:center; font-size:10px; color:var(--on-variant)}
+.field{margin:12px 0}
+.field label{display:block; font-size:var(--fs-label); font-weight:700; color:var(--on-variant); margin-bottom:6px}
+.field input[type=text]{width:100%; min-height:48px; background:var(--surface-2); border:1px solid var(--outline);
+  border-radius:var(--r-md); color:var(--on-surface); font-size:var(--fs-body); padding:10px 12px}
+.stepper{display:flex; align-items:center; gap:10px}
+.stepper button{width:48px; height:48px; border-radius:50%; border:1px solid var(--outline);
+  background:var(--surface-2); color:var(--on-surface); font-size:22px; font-weight:700}
+.stepper .val{flex:1; text-align:center; font-size:18px; font-weight:700}
+.toggle{display:flex; align-items:center; gap:12px; width:100%; background:none; border:0; color:var(--on-surface);
+  padding:12px 0; text-align:left}
+.toggle .grow{flex:1}
+.toggle .meta{color:var(--on-variant); font-size:var(--fs-label)}
+.sw{width:52px; height:30px; border-radius:var(--r-full); background:var(--surface-3); position:relative; flex:0 0 52px; transition:background var(--dur-2)}
+.sw::after{content:""; position:absolute; top:3px; left:3px; width:24px; height:24px; border-radius:50%;
+  background:var(--on-surface); transition:transform var(--dur-2) var(--ease-spring)}
+.toggle[aria-checked="true"] .sw{background:var(--primary)}
+.toggle[aria-checked="true"] .sw::after{transform:translateX(22px)}
+.status-line{font-size:var(--fs-label); margin:8px 0 0; min-height:18px; color:var(--on-variant)}
+.status-line.err{color:var(--danger)}
+.status-line.ok{color:var(--success)}
+ol.howto{margin:8px 0 0 20px; color:var(--on-variant)}
+ol.howto li{margin:6px 0}
+ol.howto b{color:var(--on-surface)}
+.guide-sec{margin:14px 0}
+.guide-sec h4{font-size:var(--fs-heading); margin-bottom:4px}
+.guide-sec p{color:var(--on-variant)}
+.toast{position:fixed; left:50%; bottom:calc(var(--nav-h) + var(--sab) + 18px); transform:translateX(-50%) translateY(20px);
+  background:var(--surface-3); color:var(--on-surface); padding:11px 18px; border-radius:var(--r-full);
+  font-size:var(--fs-label); font-weight:600; opacity:0; pointer-events:none; transition:all var(--dur-3) var(--ease-standard);
+  z-index:60; box-shadow:var(--el-2); max-width:88vw; text-align:center}
+.toast.show{opacity:1; transform:translateX(-50%)}
+.small{font-size:var(--fs-label); color:var(--on-variant)}
+.center{text-align:center}
+.mt{margin-top:14px}
+.hidden{display:none !important}
+</style>
+</head>
+<body>
+
+<!-- ============ HOME / LANDING ============ -->
+<section class="view" id="v-home">
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 108 108" aria-hidden="true"><circle cx="54" cy="54" r="47" fill="none" stroke="#2dd4bf" stroke-width="3" opacity=".35"/><circle cx="54" cy="54" r="34" fill="none" stroke="#2dd4bf" stroke-width="4" opacity=".65"/><circle cx="54" cy="54" r="21" fill="none" stroke="#2dd4bf" stroke-width="5"/><circle cx="54" cy="54" r="7.5" fill="#67e8f9"/></svg>
+    <div><h1>BreathOnce</h1><div class="sub">Breathwork Timer — breathe, no subscription</div></div>
+  </div>
+  <div class="hero">
+    <h2>A breathing timer. Nothing else.</h2>
+    <p>BreathOnce paces your breathing with a calm visual guide, gentle taps and soft tones — box breathing, 4-7-8, coherent breathing and more. No classes to stream, no account to create, no subscription to renew. It works completely offline, and everything stays on your phone.</p>
+    <div class="chiprow" style="margin-top:14px">
+      <button class="btn primary" id="cta-start">Start breathing</button>
+      <button class="btn" id="cta-guide">How it works</button>
+    </div>
+  </div>
+  <div class="statgrid" id="home-stats">
+    <div class="stat"><div class="n" id="hs-streak">0</div><div class="l">Day streak</div></div>
+    <div class="stat"><div class="n" id="hs-sessions">0</div><div class="l">Sessions</div></div>
+    <div class="stat"><div class="n" id="hs-minutes">0</div><div class="l">Minutes</div></div>
+  </div>
+  <div class="card">
+    <h3>What BreathOnce does, in plain words</h3>
+    <p>You pick a breathing pattern — a set of timed phases, like breathe in for 4 seconds, hold for 4, breathe out for 4, hold for 4. A circle on the screen grows as you breathe in and shrinks as you breathe out, so you can follow it with your eyes, and the phone gives a soft tap and tone at each phase change so you can also follow it with your eyes closed.</p>
+    <p>When the session ends, BreathOnce writes it into your on-device log: which pattern, how long, how many breaths. Day after day that builds a streak, which is the quiet motivation to keep a daily practice. Nothing is uploaded anywhere — the app holds no internet permission at all.</p>
+    <p><b>Safety, plainly:</b> BreathOnce is a wellness timer, not a medical device. Practice seated or lying down, keep every breath comfortable, and stop if you feel dizzy or unwell. Never practise breath holds in or near water.</p>
+  </div>
+  <div class="card">
+    <h3>Free vs Pro — the honest split</h3>
+    <p><b>Free, forever:</b> the four core patterns (Box, 4-7-8, Coherent, Equal), the full timer with visual pacing, haptics and tones, your complete session log, and your streak. The timer itself is never paywalled and never limited.</p>
+    <p><b>Pro — $0.99, once:</b> two extra patterns (Triangle, Extended Exhale), custom patterns you design yourself, guided programs that chain patterns into one session, the full stats view, and export/backup of your log as plain files you own. One payment, yours for good — no subscription, no trial, no account.</p>
+    <button class="btn mt" id="cta-pro">See Pro</button>
+  </div>
+  <div class="card">
+    <h3>How to use BreathOnce</h3>
+    <ol class="howto">
+      <li><b>Open the Breathe tab</b> and pick a pattern — Box is a good first one.</li>
+      <li><b>Choose a length</b> — a number of minutes, a number of breaths, or open-ended.</li>
+      <li><b>Tap Start.</b> Settle during the short “get ready” count if it is on.</li>
+      <li><b>Follow the circle:</b> it grows on the in-breath and shrinks on the out-breath. Taps and tones mark each phase change.</li>
+      <li><b>Pause or end any time.</b> Sessions of 20 seconds or more are kept in your log.</li>
+      <li><b>Check the History tab</b> to see your log and watch your streak grow.</li>
+    </ol>
+  </div>
+  <p class="small center mt">BreathOnce v1.0.0 · Mergify Studios · Works fully offline</p>
+</section>
+
+<!-- ============ BREATHE ============ -->
+<section class="view" id="v-breathe">
+  <h2 style="font-size:var(--fs-title)">Breathe</h2>
+  <p class="small">Pick a pattern, pick a length, start. The circle does the counting.</p>
+  <div class="sec">Patterns</div>
+  <div id="pattern-list"></div>
+  <div class="sec">Session length</div>
+  <div class="chiprow" id="dur-chips" role="group" aria-label="Session length"></div>
+  <button class="btn primary block mt" id="btn-start" style="min-height:54px; font-size:17px">Start session</button>
+  <div class="sec">Programs <span class="protag">PRO</span></div>
+  <p class="small">Guided sessions that chain patterns together — a wind-down that drifts from coherent breathing into 4-7-8, a focus reset, a morning wake-up.</p>
+  <div id="program-list"></div>
+  <div class="sec">Your custom patterns <span class="protag">PRO</span></div>
+  <div id="custom-list"></div>
+  <button class="btn block mt" id="btn-new-custom">+ Design a custom pattern</button>
+</section>
+
+<!-- ============ PLAYER ============ -->
+<section class="view" id="v-player">
+  <div class="backbar"><button class="backbtn" id="player-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span>Breathe</span></button></div>
+  <div class="stage">
+    <div class="small" id="pl-pattern">Box Breathing</div>
+    <div class="orbwrap">
+      <div class="orbring"></div>
+      <div class="orb" id="pl-orb"></div>
+      <div class="orbcore">
+        <div class="phase" id="pl-phase">Get ready</div>
+        <div class="count" id="pl-count">3</div>
+        <div class="cyc" id="pl-cycle">Breath 0 of 0</div>
+      </div>
+    </div>
+    <div class="prog"><i id="pl-bar"></i></div>
+    <div class="elapsed" id="pl-elapsed">0:00 of 0:00</div>
+    <div class="pcontrols">
+      <button class="btn" id="pl-pause">Pause</button>
+      <button class="btn danger" id="pl-end">End session</button>
+    </div>
+    <p class="small center mt" id="pl-hint">Taps and tones mark each phase change — eyes closed works too.</p>
+  </div>
+</section>
+
+<!-- ============ DONE ============ -->
+<section class="view" id="v-done">
+  <div class="backbar"><button class="backbtn" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span>Breathe</span></button></div>
+  <div class="hero" style="text-align:center">
+    <h2 id="done-title">Session complete</h2>
+    <p id="done-sub">Nicely done.</p>
+  </div>
+  <div class="statgrid">
+    <div class="stat"><div class="n" id="done-min">0:00</div><div class="l">Time</div></div>
+    <div class="stat"><div class="n" id="done-cycles">0</div><div class="l">Breaths</div></div>
+    <div class="stat"><div class="n" id="done-streak">0</div><div class="l">Day streak</div></div>
+  </div>
+  <button class="btn primary block mt" id="done-again">Breathe again</button>
+  <button class="btn block mt" id="done-history">See my log</button>
+</section>
+
+<!-- ============ HISTORY ============ -->
+<section class="view" id="v-history">
+  <h2 style="font-size:var(--fs-title)">History</h2>
+  <p class="small">Every session, on this phone only. Your log is never uploaded.</p>
+  <div class="statgrid">
+    <div class="stat"><div class="n" id="st-streak">0</div><div class="l">Day streak</div></div>
+    <div class="stat"><div class="n" id="st-total">0</div><div class="l">Sessions</div></div>
+    <div class="stat"><div class="n" id="st-min">0</div><div class="l">Minutes</div></div>
+  </div>
+  <button class="row" id="row-stats"><div class="grow"><b>Stats</b> <span class="protag">PRO</span><div class="meta">Last 14 days, per-pattern totals, best streak, averages</div></div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div class="sec">Your sessions</div>
+  <div id="session-list"></div>
+  <div id="history-empty" class="card hidden"><h3>No sessions yet</h3><p>Your finished sessions will appear here. Start one from the Breathe tab — even a single minute counts toward your streak.</p></div>
+  <div class="sec">Your data</div>
+  <button class="btn block" id="btn-export-csv">Export log as CSV <span class="protag">PRO</span></button>
+  <button class="btn block mt" id="btn-backup">Back up everything (JSON) <span class="protag">PRO</span></button>
+  <label class="btn block mt" for="restore-file" style="cursor:pointer">Restore a backup <span class="protag">PRO</span></label>
+  <input type="file" id="restore-file" accept=".json,application/json" class="hidden">
+  <p class="small mt" id="restore-status"></p>
+</section>
+
+<!-- ============ STATS (PRO) ============ -->
+<section class="view" id="v-stats">
+  <div class="backbar"><button class="backbtn" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span>History</span></button></div>
+  <h2 style="font-size:var(--fs-title)">Stats</h2>
+  <div class="sec">Minutes — last 14 days</div>
+  <div class="bars" id="stats-bars"></div>
+  <div class="barlabels" id="stats-barlabels"></div>
+  <div class="statgrid">
+    <div class="stat"><div class="n" id="stats-best">0</div><div class="l">Best streak</div></div>
+    <div class="stat"><div class="n" id="stats-avg">0:00</div><div class="l">Avg session</div></div>
+    <div class="stat"><div class="n" id="stats-breaths">0</div><div class="l">Breaths</div></div>
+  </div>
+  <div class="sec">By pattern</div>
+  <div id="stats-patterns"></div>
+</section>
+
+<!-- ============ MORE ============ -->
+<section class="view" id="v-more">
+  <h2 style="font-size:var(--fs-title)">More</h2>
+  <div class="card" id="pro-state-card">
+    <h3 id="pro-state-title">BreathOnce is Free</h3>
+    <p id="pro-state-sub">Pro adds custom patterns, programs, full stats and export — $0.99 once, no subscription.</p>
+    <div id="pro-buy-row">
+      <button class="btn primary mt" id="btn-buy">Unlock Pro — $0.99</button>
+      <button class="btn mt" id="btn-restore">Restore purchase</button>
+      <p class="status-line" id="buy-status"></p>
+    </div>
+  </div>
+  <button class="row" id="row-guide"><div class="grow"><b>Guide</b><div class="meta">Every pattern and screen, explained in plain words</div></div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button class="row" id="row-customs"><div class="grow"><b>Custom patterns</b> <span class="protag">PRO</span><div class="meta">Design your own phase timings</div></div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button class="row" id="row-programs"><div class="grow"><b>Programs</b> <span class="protag">PRO</span><div class="meta">Chained patterns in one guided session</div></div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div class="sec">Settings</div>
+  <div class="card" style="padding:4px 16px">
+    <button class="toggle" id="tg-haptics" role="switch" aria-checked="true"><div class="grow"><b>Haptic taps</b><div class="meta">A soft vibration at each phase change</div></div><span class="sw"></span></button>
+    <button class="toggle" id="tg-sound" role="switch" aria-checked="true"><div class="grow"><b>Soft tones</b><div class="meta">A quiet tone at each phase change</div></div><span class="sw"></span></button>
+    <button class="toggle" id="tg-prep" role="switch" aria-checked="true"><div class="grow"><b>“Get ready” count</b><div class="meta">Three seconds to settle before a session starts</div></div><span class="sw"></span></button>
+    <button class="toggle" id="tg-theme" role="switch" aria-checked="false"><div class="grow"><b>Light theme</b><div class="meta">Dark is the default, and easier at night</div></div><span class="sw"></span></button>
+    <button class="toggle" id="tg-openon" role="switch" aria-checked="false"><div class="grow"><b>Open on Breathe</b><div class="meta">Start on the Breathe tab instead of Home</div></div><span class="sw"></span></button>
+  </div>
+  <div class="sec">About</div>
+  <div class="card">
+    <p>BreathOnce: Breathwork Timer · version 1.0.0 · by Mergify Studios.</p>
+    <p>Your sessions, patterns and settings live only on this phone. The app holds no internet permission, shows no ads, and has no account or tracking.</p>
+    <p>BreathOnce is a wellness timer, not a medical device. It does not diagnose or treat anything. Practice seated or lying down and stop if you feel dizzy or unwell.</p>
+  </div>
+  <button class="btn danger block mt" id="btn-erase">Erase all my data</button>
+  <p class="small center mt">Erasing removes your log, custom patterns, programs and settings from this phone. A Pro purchase can be restored afterwards from the App Store.</p>
+</section>
+
+<!-- ============ GUIDE ============ -->
+<section class="view" id="v-guide">
+  <div class="backbar"><button class="backbtn" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span>Back</span></button></div>
+  <h2 style="font-size:var(--fs-title)">Guide</h2>
+  <div class="guide-sec"><h4>What BreathOnce is</h4><p>A timer that paces your breathing. Each pattern is a repeating cycle of up to four phases — breathe in, hold, breathe out, hold — each with its own number of seconds. The circle grows and shrinks with the phases; taps and tones mark the changes so you can practise with your eyes closed. That is the whole app: no classes, no streaming, no account.</p></div>
+  <div class="guide-sec"><h4>Box Breathing (4 · 4 · 4 · 4)</h4><p>Equal sides, like a square. A steadying pattern used for calm and focus: in 4, hold 4, out 4, hold 4. A good default, and the pattern to learn first.</p></div>
+  <div class="guide-sec"><h4>4-7-8 Relaxing Breath (4 · 7 · 8 · –)</h4><p>In through the nose for 4, hold for 7, out slowly for 8. The long out-breath is the point. Often used before sleep. The hold is long — if 7 feels like a strain, shorten your practice with a different pattern and come back to it.</p></div>
+  <div class="guide-sec"><h4>Coherent Breathing (5.5 · – · 5.5 · –)</h4><p>A slow, even rhythm of about five and a half breaths a minute, with no holds. Gentle and sustainable for longer sessions; a good everyday practice.</p></div>
+  <div class="guide-sec"><h4>Equal Breathing (4 · – · 4 · –)</h4><p>Matched in and out breaths with no holds. The simplest pattern in the app — good for a first session or a short reset.</p></div>
+  <div class="guide-sec"><h4>Triangle &amp; Extended Exhale (Pro)</h4><p>Triangle (4 · 4 · 4 · –) adds a held breath after the in-breath. Extended Exhale (4 · – · 8 · –) doubles the out-breath, which many people find deeply settling.</p></div>
+  <div class="guide-sec"><h4>The session screen</h4><p>The big number counts down the seconds left in the current phase; the label above it names the phase; “Breath n of N” counts cycles. The bar underneath shows the whole session's progress. Pause freezes the clock exactly where it is; End finishes early — sessions of 20 seconds or more are still written to your log, marked as ended early.</p></div>
+  <div class="guide-sec"><h4>Haptics and tones</h4><p>Each phase change brings a short tap and, if tones are on, a soft note — a higher one for the in-breath, a lower one for the out-breath. Both can be switched off in More → Settings. The screen stays awake during a session so the pacing never sleeps.</p></div>
+  <div class="guide-sec"><h4>Custom patterns (Pro)</h4><p>Design your own: a name and four numbers (in, hold, out, hold), each from 0 to 30 seconds in half-second steps. A phase set to 0 is skipped. Custom patterns appear on the Breathe tab alongside the built-ins and can be used in programs.</p></div>
+  <div class="guide-sec"><h4>Programs (Pro)</h4><p>A program chains patterns into one session — two minutes of coherent breathing flowing into four minutes of 4-7-8, for example. Three programs are built in; you can also build your own from any patterns, built-in or custom. A finished program is logged as one session.</p></div>
+  <div class="guide-sec"><h4>Your log and streak</h4><p>Every session of 20 seconds or more is logged with its pattern, length and breath count. Your streak counts consecutive days with at least one logged session; a streak stays alive through today if you practised yesterday. History shows the whole log; the Stats view (Pro) charts your last 14 days and your per-pattern totals.</p></div>
+  <div class="guide-sec"><h4>Pro</h4><p>Pro is a single $0.99 purchase — no subscription, ever. Pay once and Pro stays on for good on this device. Restoring purchases brings a purchase back; it never takes anything away. Your backup file carries your log, patterns, programs and settings — your purchase itself is kept for you by the App Store.</p></div>
+  <div class="guide-sec"><h4>Export and backup (Pro)</h4><p>Export writes your session log as a CSV file. Backup writes everything — log, custom patterns, programs, settings — as one JSON file. Restore reads a backup file back in; the file is checked completely before anything is replaced, and a broken file changes nothing.</p></div>
+  <div class="guide-sec"><h4>Safety and your data</h4><p>Practise seated or lying down. Keep every breath and hold comfortable; if you feel dizzy, light-headed or unwell, stop and breathe normally. Never practise breath holds in or near water, and never while driving. BreathOnce is a wellness timer, not a medical device, and it is not a treatment for any condition. All of your data stays on this phone — the app holds no internet permission.</p></div>
+</section>
+
+<!-- ============ PRO ============ -->
+<section class="view" id="v-pro">
+  <div class="backbar"><button class="backbtn" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span>Back</span></button></div>
+  <h2 style="font-size:var(--fs-title)">BreathOnce Pro</h2>
+  <div class="card">
+    <h3>What Pro adds</h3>
+    <p>• Two more patterns: <b>Triangle</b> and <b>Extended Exhale</b>.<br>• <b>Custom patterns</b> — your own phase timings, saved on the Breathe tab.<br>• <b>Programs</b> — patterns chained into one guided session, three built in plus your own.<br>• <b>Full stats</b> — 14-day chart, per-pattern totals, best streak, averages.<br>• <b>Export &amp; backup</b> — your log as CSV, everything as a JSON backup you own.</p>
+    <p>The free timer is never limited: all four core patterns, the full log and your streak are free forever. Pro is for people who want to shape the practice.</p>
+  </div>
+  <div class="card">
+    <h3>$0.99 — once</h3>
+    <p>No subscription, no trial, no renewal. Pay once and Pro is yours for good.</p>
+    <button class="btn primary block mt" id="btn-buy2">Unlock Pro — $0.99</button>
+    <button class="btn block mt" id="btn-restore2">Restore purchase</button>
+    <p class="status-line" id="buy-status2"></p>
+  </div>
+</section>
+
+<!-- ============ CUSTOM PATTERNS ============ -->
+<section class="view" id="v-customs">
+  <div class="backbar"><button class="backbtn" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span>Back</span></button></div>
+  <h2 style="font-size:var(--fs-title)">Custom patterns</h2>
+  <p class="small">Your own phase timings. They appear on the Breathe tab and can be used in programs.</p>
+  <div id="customs-list"></div>
+  <button class="btn primary block mt" id="btn-new-custom2">+ New custom pattern</button>
+</section>
+
+<!-- ============ CUSTOM EDITOR ============ -->
+<section class="view" id="v-customedit">
+  <div class="backbar"><button class="backbtn" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span>Custom patterns</span></button></div>
+  <h2 style="font-size:var(--fs-title)" id="ce-title">New pattern</h2>
+  <div class="field"><label for="ce-name">Pattern name</label><input type="text" id="ce-name" maxlength="40" placeholder="e.g. Slow Evening"></div>
+  <div class="field"><label>Breathe in (seconds)</label><div class="stepper"><button data-step="0,-0.5" aria-label="Inhale less">−</button><div class="val" id="ce-v0">4</div><button data-step="0,0.5" aria-label="Inhale more">+</button></div></div>
+  <div class="field"><label>Hold after the in-breath (seconds, 0 = skip)</label><div class="stepper"><button data-step="1,-0.5" aria-label="Hold less">−</button><div class="val" id="ce-v1">0</div><button data-step="1,0.5" aria-label="Hold more">+</button></div></div>
+  <div class="field"><label>Breathe out (seconds)</label><div class="stepper"><button data-step="2,-0.5" aria-label="Exhale less">−</button><div class="val" id="ce-v2">4</div><button data-step="2,0.5" aria-label="Exhale more">+</button></div></div>
+  <div class="field"><label>Hold after the out-breath (seconds, 0 = skip)</label><div class="stepper"><button data-step="3,-0.5" aria-label="Hold less">−</button><div class="val" id="ce-v3">0</div><button data-step="3,0.5" aria-label="Hold more">+</button></div></div>
+  <p class="small" id="ce-cycle">One breath takes 8 seconds.</p>
+  <p class="status-line err" id="ce-err"></p>
+  <button class="btn primary block mt" id="ce-save">Save pattern</button>
+  <button class="btn danger block mt hidden" id="ce-delete">Delete this pattern</button>
+</section>
+
+<!-- ============ PROGRAMS ============ -->
+<section class="view" id="v-programs">
+  <div class="backbar"><button class="backbtn" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span>Back</span></button></div>
+  <h2 style="font-size:var(--fs-title)">Programs</h2>
+  <p class="small">Patterns chained into one guided session, played end to end and logged as one session.</p>
+  <div id="programs-list"></div>
+  <button class="btn primary block mt" id="btn-new-program">+ New program</button>
+</section>
+
+<!-- ============ PROGRAM EDITOR ============ -->
+<section class="view" id="v-programedit">
+  <div class="backbar"><button class="backbtn" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span>Programs</span></button></div>
+  <h2 style="font-size:var(--fs-title)" id="pe-title">New program</h2>
+  <div class="field"><label for="pe-name">Program name</label><input type="text" id="pe-name" maxlength="40" placeholder="e.g. Before Bed"></div>
+  <div class="sec">Steps</div>
+  <div id="pe-steps"></div>
+  <div class="field"><label for="pe-add-pattern">Add a step</label>
+    <div style="display:flex; gap:10px">
+      <select id="pe-add-pattern" style="flex:1; min-height:48px; background:var(--surface-2); color:var(--on-surface); border:1px solid var(--outline); border-radius:var(--r-md); padding:0 10px"></select>
+      <button class="btn" id="pe-add">Add</button>
+    </div>
+  </div>
+  <p class="small" id="pe-total">Total: 0 minutes.</p>
+  <p class="status-line err" id="pe-err"></p>
+  <button class="btn primary block mt" id="pe-save">Save program</button>
+  <button class="btn danger block mt hidden" id="pe-delete">Delete this program</button>
+</section>
+
+<nav class="tabbar" id="tabbar">
+  <button data-tab="home" class="sel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Home</button>
+  <button data-tab="breathe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="7.5" opacity=".55"/><circle cx="12" cy="12" r="10.5" opacity=".3"/></svg>Breathe</button>
+  <button data-tab="history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>History</button>
+  <button data-tab="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/></svg>More</button>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+/* ================= BreathOnce: Breathwork Timer (v1.0.0) =================
+   Single-file offline app. All data in localStorage. No network, ever.
+   Timer engine: phases are laid on an absolute performance.now() timeline,
+   so pacing is wall-clock true and cannot drift with frame rate.        */
+const $ = (id)=>document.getElementById(id);
+const LS='breathonce_v1', LSPRO='breathonce_pro';
+
+/* ---------- catalog ---------- */
+const PHASE_NAMES = ['Breathe in','Hold','Breathe out','Hold'];
+const PATTERNS = [
+  {id:'box',      name:'Box Breathing',        phases:[4,4,4,4],   free:true,  tag:'Calm & focus',      desc:'Equal sides, like a square. The steadying classic — learn this one first.'},
+  {id:'relax478', name:'4-7-8 Relaxing Breath',phases:[4,7,8,0],   free:true,  tag:'Before sleep',      desc:'A long hold and a longer out-breath. The one people reach for at bedtime.'},
+  {id:'coherent', name:'Coherent Breathing',   phases:[5.5,0,5.5,0],free:true, tag:'Everyday balance',  desc:'About five and a half breaths a minute, no holds. Gentle enough for long sessions.'},
+  {id:'equal',    name:'Equal Breathing',      phases:[4,0,4,0],   free:true,  tag:'Simple reset',      desc:'Matched in and out, nothing held. The simplest pattern in the app.'},
+  {id:'triangle', name:'Triangle Breath',      phases:[4,4,4,0],   free:false, tag:'Focus with a hold', desc:'Box breathing without the last hold — the held in-breath is the work.'},
+  {id:'exhale',   name:'Extended Exhale',      phases:[4,0,8,0],   free:false, tag:'Deep settle',       desc:'The out-breath runs twice the in-breath. Deeply settling for most people.'}
+];
+const BUILTIN_PROGRAMS = [
+  {id:'pg-winddown', name:'Wind Down for Sleep', builtin:true, steps:[{pid:'coherent',min:2},{pid:'relax478',min:4}]},
+  {id:'pg-focus',    name:'Focus Reset',         builtin:true, steps:[{pid:'box',min:3},{pid:'coherent',min:2}]},
+  {id:'pg-morning',  name:'Morning Wake-Up',     builtin:true, steps:[{pid:'equal',min:2},{pid:'box',min:2}]}
+];
+const DURATIONS = [
+  {k:'m1', label:'1 min', kind:'time', sec:60}, {k:'m2', label:'2 min', kind:'time', sec:120},
+  {k:'m3', label:'3 min', kind:'time', sec:180}, {k:'m5', label:'5 min', kind:'time', sec:300},
+  {k:'m10', label:'10 min', kind:'time', sec:600}, {k:'m15', label:'15 min', kind:'time', sec:900},
+  {k:'m20', label:'20 min', kind:'time', sec:1200},
+  {k:'b10', label:'10 breaths', kind:'breaths', n:10}, {k:'b20', label:'20 breaths', kind:'breaths', n:20},
+  {k:'b30', label:'30 breaths', kind:'breaths', n:30}, {k:'b50', label:'50 breaths', kind:'breaths', n:50},
+  {k:'open', label:'Open-ended', kind:'open'}
+];
+
+/* ---------- state ---------- */
+let S = load();
+let isPro = false;
+let selPattern = 'box', selDur = 'm5';
+function uid(){ return 'x' + Date.now().toString(36) + Math.floor(Math.random()*1e6).toString(36); }
+function defState(){ return { sessions:[], customs:[], programs:[],
+  settings:{ haptics:true, sound:true, prep:true, theme:'dark', openOn:'home' } }; }
+function load(){
+  try{ const d = JSON.parse(localStorage.getItem(LS)); if(d && Array.isArray(d.sessions)) return norm(d); }catch(e){}
+  return defState();
+}
+function norm(d){
+  const o = defState();
+  o.sessions = (d.sessions||[]).filter(s=>s && typeof s==='object' && typeof s.ts==='number').map(s=>({
+    id: typeof s.id==='string'? s.id : uid(), ts: s.ts,
+    name: typeof s.name==='string'? s.name.slice(0,80) : 'Breathing',
+    plannedSec: num(s.plannedSec), actualSec: num(s.actualSec), cycles: Math.floor(num(s.cycles)),
+    completed: s.completed === true }));
+  o.customs = (d.customs||[]).filter(c=>c && typeof c.id==='string' && Array.isArray(c.phases)).map(cleanCustom).filter(Boolean);
+  o.programs = (d.programs||[]).filter(p=>p && typeof p.id==='string' && Array.isArray(p.steps)).map(cleanProgram).filter(Boolean);
+  const st = d.settings||{};
+  o.settings = { haptics: st.haptics !== false, sound: st.sound !== false, prep: st.prep !== false,
+    theme: st.theme === 'light' ? 'light' : 'dark', openOn: st.openOn === 'breathe' ? 'breathe' : 'home' };
+  return o;
+  function num(v){ v = Number(v); return (isFinite(v) && v > 0) ? v : 0; }
+}
+function cleanCustom(c){
+  if(typeof c.name !== 'string' || !c.name.trim()) return null;
+  const ph = [0,1,2,3].map(i=>{ let v = Number(c.phases[i]); if(!isFinite(v) || v < 0) v = 0; return Math.min(30, Math.round(v*2)/2); });
+  if(ph[0] <= 0 || ph[2] <= 0) return null;
+  return { id: c.id, name: c.name.slice(0,40), phases: ph };
+}
+function cleanProgram(p){
+  if(typeof p.name !== 'string' || !p.name.trim()) return null;
+  const steps = p.steps.filter(s=>s && typeof s.pid==='string' && Number(s.min) > 0)
+    .slice(0, 12).map(s=>({ pid: s.pid, min: Math.min(60, Math.max(1, Math.round(Number(s.min)))) }));
+  if(!steps.length) return null;
+  return { id: p.id, name: p.name.slice(0,40), steps };
+}
+function save(){ try{ localStorage.setItem(LS, JSON.stringify(S)); }catch(e){} }
+function allPatterns(){ return PATTERNS.concat(S.customs.map(c=>({ id:c.id, name:c.name, phases:c.phases, free:false, custom:true, tag:'Your pattern', desc:'A pattern you designed.' }))); }
+function patternById(id){ return allPatterns().find(p=>p.id===id) || null; }
+function cycleSec(p){ return p.phases.reduce((a,b)=>a+b,0); }
+function fmtClock(sec){ sec = Math.max(0, Math.round(sec)); return Math.floor(sec/60) + ':' + String(sec%60).padStart(2,'0'); }
+function dateStr(ts){ const d = new Date(ts); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
+function toast(msg){ const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove('show'), 2400); }
+
+/* ---------- streaks & totals ---------- */
+function daySet(){ const s = new Set(); S.sessions.forEach(x=>s.add(dateStr(x.ts))); return s; }
+function streakInfo(){
+  const days = daySet(); let streak = 0; const cur = new Date(); cur.setHours(12,0,0,0);
+  if(!days.has(dateStr(cur.getTime()))){ cur.setDate(cur.getDate()-1); }
+  while(days.has(dateStr(cur.getTime()))){ streak++; cur.setDate(cur.getDate()-1); }
+  let best = 0, run = 0; const sorted = Array.from(days).sort();
+  let prev = null;
+  sorted.forEach(ds=>{ if(prev){ const d = new Date(ds+'T12:00:00'), p = new Date(prev+'T12:00:00');
+      run = (Math.round((d-p)/86400000) === 1) ? run+1 : 1; } else run = 1; best = Math.max(best, run); prev = ds; });
+  return { streak, best };
+}
+function totals(){ let sec = 0, cyc = 0; S.sessions.forEach(s=>{ sec += s.actualSec; cyc += s.cycles; });
+  return { sessions: S.sessions.length, minutes: Math.round(sec/60), sec, cycles: cyc }; }
+
+/* ---------- navigation (BACK-NAV-STANDARD) ----------
+   A real stack of the screens the user walked. Visible back controls and
+   the Android system Back both run PRBack(); each stack entry remembers
+   its scroll position and gets it back on return. */
+const TABS = ['home','breathe','history','more'];
+const VIEW_NAMES = { home:'Home', breathe:'Breathe', history:'History', more:'More', player:'Breathe',
+  done:'Breathe', stats:'History', guide:'Back', pro:'Back', customs:'Custom patterns',
+  programedit:'Programs', customedit:'Custom patterns', programs:'Programs' };
+let navStack = [{ view:'home', scroll:0 }];
+function curView(){ return navStack[navStack.length-1].view; }
+function setSub(){ try{ if(window.AndroidBridge) AndroidBridge.setSubScreen(navStack.length > 1 || curView()==='player'); }catch(e){} }
+function show(){
+  const v = curView();
+  document.querySelectorAll('.view').forEach(el=>el.classList.toggle('on', el.id === 'v-' + v));
+  document.querySelectorAll('#tabbar button').forEach(b=>b.classList.toggle('sel', b.dataset.tab === v));
+  const entry = navStack[navStack.length-1];
+  requestAnimationFrame(()=>window.scrollTo(0, entry.scroll || 0));
+  setSub();
+  if(v==='home') renderHome();
+  if(v==='breathe') renderBreathe();
+  if(v==='history') renderHistory();
+  if(v==='more') renderMore();
+  if(v==='stats') renderStats();
+  if(v==='customs') renderCustoms();
+  if(v==='programs') renderPrograms();
+}
+function stashScroll(){ navStack[navStack.length-1].scroll = window.scrollY || 0; }
+function go(view){ stashScroll(); navStack.push({ view, scroll:0 }); show(); }
+function tabTo(view){ if(curView()==='player') endSession(true); navStack = [{ view, scroll:0 }]; show(); }
+function back(){
+  if(navStack.length <= 1) return false;
+  if(curView()==='player'){ endSession(false); return true; }
+  navStack.pop(); show(); return true;
+}
+window.PRBack = function(){ return back(); };
+document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click', ()=>back()));
+document.querySelectorAll('#tabbar button').forEach(b=>b.addEventListener('click', ()=>tabTo(b.dataset.tab)));
+window.__setInsets = function(top, bottom){
+  document.documentElement.style.setProperty('--sat', top + 'px');
+  document.documentElement.style.setProperty('--sab', bottom + 'px');
+};
+
+/* ---------- rendering: home ---------- */
+function renderHome(){
+  const t = totals(), si = streakInfo();
+  $('hs-streak').textContent = si.streak; $('hs-sessions').textContent = t.sessions; $('hs-minutes').textContent = t.minutes;
+}
+$('cta-start').addEventListener('click', ()=>tabTo('breathe'));
+$('cta-guide').addEventListener('click', ()=>go('guide'));
+$('cta-pro').addEventListener('click', ()=>go('pro'));
+
+/* ---------- rendering: breathe ---------- */
+function phaseChips(p){
+  return p.phases.map((v,i)=> v > 0 ? '<span class="ph">' + PHASE_NAMES[i] + ' <b>' + v + 's</b></span>' : '').join('');
+}
+function renderBreathe(){
+  const list = $('pattern-list'); list.innerHTML = '';
+  allPatterns().forEach(p=>{
+    const b = document.createElement('button');
+    b.className = 'pat' + (p.id === selPattern ? ' sel' : '');
+    b.setAttribute('data-pattern', p.id);
+    const locked = !p.free && !isPro;
+    b.innerHTML = '<span class="dot">' + p.phases.filter(x=>x>0).join('·') + '</span><span class="grow" style="flex:1;min-width:0">' +
+      '<h4>' + esc(p.name) + (p.free ? '<span class="freetag">FREE</span>' : '<span class="protag">PRO</span>') + '</h4>' +
+      '<span class="meta">' + esc(p.tag) + ' — ' + esc(p.desc) + '</span>' +
+      '<span class="phases">' + phaseChips(p) + '</span></span>';
+    b.addEventListener('click', ()=>{
+      if(locked){ go('pro'); toast('That pattern is part of Pro'); return; }
+      selPattern = p.id; renderBreathe();
+    });
+    list.appendChild(b);
+  });
+  const dc = $('dur-chips'); dc.innerHTML = '';
+  DURATIONS.forEach(d=>{
+    const c = document.createElement('button');
+    c.className = 'chip' + (d.k === selDur ? ' sel' : ''); c.textContent = d.label; c.setAttribute('data-dur', d.k);
+    c.addEventListener('click', ()=>{ selDur = d.k; renderBreathe(); });
+    dc.appendChild(c);
+  });
+  const pl = $('program-list'); pl.innerHTML = '';
+  BUILTIN_PROGRAMS.concat(S.programs).forEach(pg=>{
+    const total = pg.steps.reduce((a,s)=>a+s.min,0);
+    const b = document.createElement('button');
+    b.className = 'pat'; b.setAttribute('data-program', pg.id);
+    b.innerHTML = '<span class="dot">▶</span><span style="flex:1;min-width:0"><h4>' + esc(pg.name) + '</h4>' +
+      '<span class="meta">' + pg.steps.map(s=>{ const p = patternById(s.pid); return p ? esc(p.name) + ' ' + s.min + 'm' : '?'; }).join(' → ') +
+      ' · ' + total + ' min total</span></span>';
+    b.addEventListener('click', ()=>{
+      if(!isPro){ go('pro'); toast('Programs are part of Pro'); return; }
+      startProgram(pg);
+    });
+    pl.appendChild(b);
+  });
+  const cl = $('custom-list'); cl.innerHTML = '';
+  if(!S.customs.length) cl.innerHTML = '<p class="small">None yet. Design one with your own in / hold / out / hold timings.</p>';
+  S.customs.forEach(c=>{
+    const b = document.createElement('button');
+    b.className = 'pat'; b.setAttribute('data-custom', c.id);
+    b.innerHTML = '<span class="dot">' + c.phases.filter(x=>x>0).join('·') + '</span><span style="flex:1;min-width:0"><h4>' + esc(c.name) + '</h4>' +
+      '<span class="meta">' + phaseChips(c) + '</span></span>';
+    b.addEventListener('click', ()=>{ if(!isPro){ go('pro'); return; } selPattern = c.id; renderBreathe(); window.scrollTo(0,0); });
+    cl.appendChild(b);
+  });
+}
+function esc(s){ return String(s).replace(/[&<>"']/g, m=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
+$('btn-start').addEventListener('click', ()=>{
+  const p = patternById(selPattern); if(!p) return;
+  const d = DURATIONS.find(x=>x.k===selDur);
+  startSession([{ pattern:p, dur:d }], p.name);
+});
+$('btn-new-custom').addEventListener('click', ()=>{ if(!isPro){ go('pro'); toast('Custom patterns are part of Pro'); return; } openCustomEditor(null); });
+</script>
+<script>
+/* ================= session engine =================
+   A session is a list of segments (pattern + duration). The whole plan is
+   flattened to phase events on one absolute timeline (seconds). The rAF
+   loop reads performance.now() against that timeline — no accumulated
+   setInterval drift. Pause records the wall time and shifts the origin. */
+let ENG = null;
+function buildPlan(segments){
+  const events = []; let t = 0, totalCycles = 0;
+  if(S.settings.prep) events.push({ phase:-1, name:'Get ready', start:0, end:3, cycle:0 });
+  t = events.length ? 3 : 0;
+  segments.forEach(seg=>{
+    const p = seg.pattern, cyc = cycleSec(p);
+    let cycles;
+    if(seg.dur.kind === 'time') cycles = Math.max(1, Math.round(seg.dur.sec / cyc));
+    else if(seg.dur.kind === 'breaths') cycles = seg.dur.n;
+    else cycles = Infinity;
+    const segStart = t;
+    for(let c = 0; c < cycles; c++){
+      p.phases.forEach((dur, i)=>{
+        if(dur <= 0) return;
+        events.push({ phase:i, name:PHASE_NAMES[i], start:t, end:t + dur, cycle: totalCycles + c + 1, pattern:p });
+        t += dur;
+      });
+    }
+    totalCycles += (cycles === Infinity ? 0 : cycles);
+    seg._endAt = t; seg._startAt = segStart;
+  });
+  return { events, total: t, totalCycles, open: segments.some(s=>s.dur.kind==='open') };
+}
+function startSession(segments, label){
+  const plan = buildPlan(segments);
+  ENG = { plan, label, startedAt: Date.now(), origin: performance.now(),
+    pausedAccum: 0, pauseStart: 0, paused: false, lastPhaseIdx: -1, raf: 0, done: false,
+    plannedSec: plan.open ? 0 : plan.total };
+  go('player');
+  $('pl-pattern').textContent = label;
+  $('pl-pause').textContent = 'Pause';
+  try{ if(window.AndroidBridge) AndroidBridge.setKeepScreenOn(true); }catch(e){}
+  ENG.raf = requestAnimationFrame(tick);
+}
+function startProgram(pg){
+  const segments = [];
+  for(const st of pg.steps){ const p = patternById(st.pid); if(!p) continue;
+    segments.push({ pattern:p, dur:{ kind:'time', sec: st.min * 60 } }); }
+  if(!segments.length){ toast('That program has no playable steps'); return; }
+  startSession(segments, pg.name);
+}
+function elapsedNow(){
+  if(!ENG) return 0;
+  const now = ENG.paused ? ENG.pauseStart : performance.now();
+  return Math.max(0, (now - ENG.origin - ENG.pausedAccum) / 1000);
+}
+function phaseScale(ev, t){
+  /* orb scale across a phase: in 1→1.32, hold-in 1.32, out 1.32→1, hold-out 1 */
+  if(!ev || ev.phase < 0) return 1;
+  const f = Math.min(1, Math.max(0, (t - ev.start) / (ev.end - ev.start)));
+  const e = f < .5 ? 2*f*f : 1 - Math.pow(-2*f + 2, 2)/2; /* easeInOut */
+  if(ev.phase === 0) return 1 + 0.32 * e;
+  if(ev.phase === 1) return 1.32;
+  if(ev.phase === 2) return 1.32 - 0.32 * e;
+  return 1;
+}
+let AC = null;
+function tone(phase){
+  if(!S.settings.sound) return;
+  try{
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    if(AC.state === 'suspended') AC.resume();
+    const f = phase === 0 ? 432 : phase === 2 ? 288 : 360;
+    const o = AC.createOscillator(), g = AC.createGain();
+    o.type = 'sine'; o.frequency.value = f;
+    const t0 = AC.currentTime;
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(0.12, t0 + 0.08);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.9);
+    o.connect(g); g.connect(AC.destination); o.start(t0); o.stop(t0 + 1);
+  }catch(e){}
+}
+function buzz(phase){
+  if(!S.settings.haptics) return;
+  try{ if(window.AndroidBridge) AndroidBridge.vibrate(phase === 2 ? 60 : 35); }catch(e){}
+  try{ if(navigator.vibrate) navigator.vibrate(phase === 2 ? 60 : 35); }catch(e){}
+}
+const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function tick(){
+  if(!ENG || ENG.done) return;
+  const t = elapsedNow();
+  const plan = ENG.plan;
+  if(!plan.open && t >= plan.total){ finishSession(true); return; }
+  let idx = plan.events.findIndex(ev=> t >= ev.start && t < ev.end);
+  if(idx < 0) idx = plan.events.length - 1;
+  const ev = plan.events[idx];
+  if(idx !== ENG.lastPhaseIdx){
+    ENG.lastPhaseIdx = idx;
+    if(ev.phase >= 0){ buzz(ev.phase); tone(ev.phase); }
+    $('pl-phase').textContent = ev.name;
+    $('pl-cycle').textContent = ev.phase < 0 ? 'Settle in…' :
+      ('Breath ' + ev.cycle + (plan.open ? '' : ' of ' + plan.totalCycles));
+  }
+  const remain = Math.max(0, ev.end - t);
+  $('pl-count').textContent = ev.phase < 0 ? String(Math.ceil(remain)) : String(Math.ceil(remain));
+  if(!reducedMotion) $('pl-orb').style.transform = 'scale(' + phaseScale(ev, t).toFixed(4) + ')';
+  const total = plan.open ? Math.max(t, 1) : plan.total;
+  $('pl-bar').style.width = Math.min(100, (t / total) * 100) + '%';
+  $('pl-elapsed').textContent = fmtClock(t) + (plan.open ? '' : ' of ' + fmtClock(plan.total));
+  ENG.raf = requestAnimationFrame(tick);
+}
+function pauseToggle(){
+  if(!ENG || ENG.done) return;
+  if(!ENG.paused){ ENG.paused = true; ENG.pauseStart = performance.now(); $('pl-pause').textContent = 'Resume'; }
+  else { ENG.pausedAccum += performance.now() - ENG.pauseStart; ENG.paused = false; $('pl-pause').textContent = 'Pause'; }
+}
+$('pl-pause').addEventListener('click', pauseToggle);
+function endSession(silent){
+  /* Back/tab-away path: stop the engine, log if it earned it, leave player. */
+  if(!ENG) { if(curView()==='player'){ navStack.pop(); show(); } return; }
+  const t = elapsedNow();
+  stopEngine();
+  if(t >= 20) logSession(t, false);
+  if(curView()==='player'){ navStack.pop(); show(); }
+  if(!silent) toast(t >= 20 ? 'Session saved to your log' : 'Session too short to log');
+}
+$('pl-end').addEventListener('click', ()=>endSession(false));
+$('player-back').addEventListener('click', ()=>back());
+function stopEngine(){
+  if(ENG){ ENG.done = true; cancelAnimationFrame(ENG.raf); }
+  try{ if(window.AndroidBridge) AndroidBridge.setKeepScreenOn(false); }catch(e){}
+}
+function logSession(actualSec, completed){
+  const cycles = ENG ? countCyclesAt(elapsedNow()) : 0;
+  S.sessions.push({ id: uid(), ts: Date.now(), name: ENG ? ENG.label : 'Breathing',
+    plannedSec: ENG ? Math.round(ENG.plannedSec) : 0, actualSec: Math.round(actualSec),
+    cycles, completed });
+  S.sessions.sort((a,b)=>a.ts-b.ts);
+  save();
+  return cycles;
+}
+function countCyclesAt(t){
+  if(!ENG) return 0;
+  let c = 0; const seen = new Set();
+  ENG.plan.events.forEach(ev=>{ if(ev.phase === 0 && ev.start < t){ seen.add(ev.cycle + '@' + ev.start); } });
+  return seen.size;
+}
+function finishSession(completed){
+  const t = elapsedNow();
+  const cycles = countCyclesAt(t);
+  stopEngine();
+  if(t >= 20 || completed){ S.sessions.push({ id: uid(), ts: Date.now(), name: ENG.label,
+    plannedSec: Math.round(ENG.plannedSec), actualSec: Math.round(t), cycles, completed });
+    S.sessions.sort((a,b)=>a.ts-b.ts); save(); }
+  ENG = null;
+  const si = streakInfo();
+  $('done-title').textContent = completed ? 'Session complete' : 'Session ended';
+  $('done-sub').textContent = completed ? 'Nicely done. It is in your log.' : 'Ended early — still counted.';
+  $('done-min').textContent = fmtClock(t);
+  $('done-cycles').textContent = cycles;
+  $('done-streak').textContent = si.streak;
+  navStack[navStack.length-1] = { view:'done', scroll:0 };
+  show();
+}
+$('done-again').addEventListener('click', ()=>tabTo('breathe'));
+$('done-history').addEventListener('click', ()=>tabTo('history'));
+
+/* ---------- rendering: history & stats ---------- */
+function renderHistory(){
+  const t = totals(), si = streakInfo();
+  $('st-streak').textContent = si.streak; $('st-total').textContent = t.sessions; $('st-min').textContent = t.minutes;
+  const list = $('session-list'); list.innerHTML = '';
+  $('history-empty').classList.toggle('hidden', S.sessions.length > 0);
+  const sorted = S.sessions.slice().sort((a,b)=>b.ts-a.ts);
+  sorted.forEach(s=>{
+    const d = new Date(s.ts);
+    const row = document.createElement('div'); row.className = 'sess'; row.setAttribute('data-session', s.id);
+    row.innerHTML = '<div class="grow"><b>' + esc(s.name) + '</b>' +
+      '<div class="meta">' + d.toLocaleDateString(undefined,{ month:'short', day:'numeric' }) + ' · ' +
+      d.toLocaleTimeString(undefined,{ hour:'numeric', minute:'2-digit' }) + ' · ' + fmtClock(s.actualSec) +
+      ' · ' + s.cycles + ' breaths' + (s.completed ? '' : ' · ended early') + '</div></div>';
+    const del = document.createElement('button'); del.className = 'iconbtn'; del.setAttribute('aria-label','Delete session');
+    del.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M9 7V5h6v2m-8 0l1 13h8l1-13"/></svg>';
+    del.addEventListener('click', ()=>{ if(confirm('Delete this session from your log?')){
+      S.sessions = S.sessions.filter(x=>x.id !== s.id); save(); renderHistory(); toast('Session deleted'); } });
+    row.appendChild(del); list.appendChild(row);
+  });
+}
+$('row-stats').addEventListener('click', ()=>{ if(!isPro){ go('pro'); toast('Stats are part of Pro'); return; } go('stats'); });
+function renderStats(){
+  const bars = $('stats-bars'), labels = $('stats-barlabels'); bars.innerHTML = ''; labels.innerHTML = '';
+  const days = [];
+  for(let i = 13; i >= 0; i--){ const d = new Date(); d.setDate(d.getDate()-i); days.push(dateStr(d.getTime())); }
+  const per = {}; S.sessions.forEach(s=>{ const k = dateStr(s.ts); per[k] = (per[k]||0) + s.actualSec/60; });
+  const max = Math.max(1, ...days.map(k=>per[k]||0));
+  days.forEach((k,i)=>{
+    const b = document.createElement('div'); b.className = 'b' + ((per[k]||0) > 0 ? ' hot' : '');
+    b.style.height = Math.max(3, ((per[k]||0)/max)*100) + '%'; b.title = k + ': ' + Math.round(per[k]||0) + ' min';
+    bars.appendChild(b);
+    const l = document.createElement('span'); l.textContent = (i % 2 === 0) ? String(Number(k.slice(8))) : '';
+    labels.appendChild(l);
+  });
+  const t = totals(), si = streakInfo();
+  $('stats-best').textContent = si.best;
+  $('stats-avg').textContent = t.sessions ? fmtClock(t.sec / t.sessions) : '0:00';
+  $('stats-breaths').textContent = t.cycles;
+  const byName = {};
+  S.sessions.forEach(s=>{ byName[s.name] = byName[s.name] || { n:0, sec:0 }; byName[s.name].n++; byName[s.name].sec += s.actualSec; });
+  const wrap = $('stats-patterns'); wrap.innerHTML = '';
+  Object.keys(byName).sort((a,b)=>byName[b].sec-byName[a].sec).forEach(name=>{
+    const r = document.createElement('div'); r.className = 'sess';
+    r.innerHTML = '<div class="grow"><b>' + esc(name) + '</b><div class="meta">' + byName[name].n + ' sessions · ' + Math.round(byName[name].sec/60) + ' minutes</div></div>';
+    wrap.appendChild(r);
+  });
+  if(!Object.keys(byName).length) wrap.innerHTML = '<p class="small">No sessions yet — your per-pattern totals will appear here.</p>';
+}
+
+/* ---------- export / backup / restore (Pro) ---------- */
+function download(name, text){
+  const blob = new Blob([text], { type:'text/plain' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
+}
+$('btn-export-csv').addEventListener('click', ()=>{
+  if(!isPro){ go('pro'); toast('Export is part of Pro'); return; }
+  const rows = [['date','time','pattern','planned_seconds','actual_seconds','breaths','completed']];
+  S.sessions.forEach(s=>{ const d = new Date(s.ts);
+    rows.push([dateStr(s.ts), d.toLocaleTimeString(), '"' + s.name.replace(/"/g,'""') + '"', s.plannedSec, s.actualSec, s.cycles, s.completed ? 'yes' : 'no']); });
+  download('breathonce-log.csv', rows.map(r=>r.join(',')).join('\n'));
+  toast('Log exported as CSV');
+});
+$('btn-backup').addEventListener('click', ()=>{
+  if(!isPro){ go('pro'); toast('Backup is part of Pro'); return; }
+  const payload = { app:'breathonce', version:1, exportedAt:new Date().toISOString(), data:S };
+  download('breathonce-backup.json', JSON.stringify(payload, null, 2));
+  toast('Backup saved');
+});
+function validateBackup(o){
+  if(!o || typeof o !== 'object' || o.app !== 'breathonce' || !o.data) return false;
+  const d = o.data;
+  if(!Array.isArray(d.sessions) || !Array.isArray(d.customs) || !Array.isArray(d.programs)) return false;
+  try{ norm(JSON.parse(JSON.stringify(d))); }catch(e){ return false; }
+  return true;
+}
+$('restore-file').addEventListener('change', (ev)=>{
+  const f = ev.target.files && ev.target.files[0]; ev.target.value = '';
+  if(!f) return;
+  if(!isPro){ go('pro'); toast('Restore is part of Pro'); return; }
+  const r = new FileReader();
+  r.onload = ()=>{
+    let o; try{ o = JSON.parse(r.result); }catch(e){ $('restore-status').textContent = 'That file is not a BreathOnce backup.'; return; }
+    if(!validateBackup(o)){ $('restore-status').textContent = 'That backup did not pass its checks — nothing was changed.'; return; }
+    if(!confirm('Replace everything on this phone with this backup?')) return;
+    S = norm(o.data); save();
+    refreshEntitlement(); applySettings(); tabTo('history');
+    $('restore-status').textContent = 'Backup restored.';
+    toast('Backup restored');
+  };
+  r.readAsText(f);
+});
+</script>
+<script>
+/* ================= more / settings / entitlement ================= */
+function purchaseOwned(){ try{ return localStorage.getItem(LSPRO) === '1'; }catch(e){ return false; } }
+function refreshEntitlement(){
+  isPro = purchaseOwned();
+  renderProState();
+}
+function renderProState(){
+  const t = $('pro-state-title'), sub = $('pro-state-sub');
+  if(!t) return;
+  if(isPro){
+    t.textContent = 'Pro is on';
+    sub.textContent = 'Everything is unlocked on this device — custom patterns, programs, stats, export and backup. Thank you.';
+  } else {
+    t.textContent = 'BreathOnce is Free';
+    sub.textContent = 'Pro adds custom patterns, programs, full stats and export — $0.99 once, no subscription.';
+  }
+  $('pro-buy-row').style.display = isPro ? 'none' : 'block';
+}
+function renderMore(){ refreshEntitlement(); syncToggles(); }
+function syncToggles(){
+  $('tg-haptics').setAttribute('aria-checked', S.settings.haptics);
+  $('tg-sound').setAttribute('aria-checked', S.settings.sound);
+  $('tg-prep').setAttribute('aria-checked', S.settings.prep);
+  $('tg-theme').setAttribute('aria-checked', S.settings.theme === 'light');
+  $('tg-openon').setAttribute('aria-checked', S.settings.openOn === 'breathe');
+}
+function bindToggle(id, fn){ $(id).addEventListener('click', ()=>{ fn(); save(); syncToggles(); }); }
+bindToggle('tg-haptics', ()=>{ S.settings.haptics = !S.settings.haptics; if(S.settings.haptics) buzz(0); });
+bindToggle('tg-sound', ()=>{ S.settings.sound = !S.settings.sound; if(S.settings.sound) tone(0); });
+bindToggle('tg-prep', ()=>{ S.settings.prep = !S.settings.prep; });
+bindToggle('tg-theme', ()=>{ S.settings.theme = S.settings.theme === 'light' ? 'dark' : 'light'; applyTheme(); });
+bindToggle('tg-openon', ()=>{ S.settings.openOn = S.settings.openOn === 'breathe' ? 'home' : 'breathe'; });
+function applyTheme(){ document.documentElement.setAttribute('data-theme', S.settings.theme); }
+function applySettings(){ applyTheme(); }
+$('row-guide').addEventListener('click', ()=>go('guide'));
+$('row-customs').addEventListener('click', ()=>{ if(!isPro){ go('pro'); toast('Custom patterns are part of Pro'); return; } go('customs'); });
+$('row-programs').addEventListener('click', ()=>{ if(!isPro){ go('pro'); toast('Programs are part of Pro'); return; } go('programs'); });
+$('btn-erase').addEventListener('click', ()=>{
+  if(!confirm('Erase ALL BreathOnce data on this phone — log, custom patterns, programs and settings?')) return;
+  if(!confirm('Really erase? This cannot be undone.')) return;
+  try{ localStorage.removeItem(LS); localStorage.removeItem(LSPRO); }catch(e){}
+  S = defState(); save(); refreshEntitlement(); applySettings(); tabTo('home');
+  toast('Everything erased');
+});
+
+/* ---------- billing (Play Billing via BillingBridge) ---------- */
+let billState = { status:'unknown', owned:false, price:null };
+let buyWatch = null;
+function setBuyStatus(msg){ ['buy-status','buy-status2'].forEach(id=>{ const el = $(id); if(el) el.textContent = msg; }); }
+window.__onBilling = function(json){
+  try{ billState = JSON.parse(json); }catch(e){ return; }
+  if(billState.owned){ try{ localStorage.setItem(LSPRO,'1'); }catch(e){} }
+  refreshEntitlement();
+  if(billState.owned){ setBuyStatus('Pro is on — thank you!'); if(buyWatch){ clearTimeout(buyWatch); buyWatch = null; } }
+};
+function billingAvailable(){ return typeof window.BillingBridge !== 'undefined'; }
+function buyPro(){
+  if(!billingAvailable()){ setBuyStatus('App Store isn\'t available here — nothing was charged. Open BreathOnce from App Store to unlock Pro.'); return; }
+  setBuyStatus('Opening App Store checkout…');
+  try{ BillingBridge.buy(); }catch(e){ setBuyStatus('App Store didn\'t respond — nothing was charged. Check your connection and try again.'); return; }
+  if(buyWatch) clearTimeout(buyWatch);
+  buyWatch = setTimeout(()=>{ if(!purchaseOwned())
+    setBuyStatus('App Store didn\'t respond — nothing was charged. If you completed a purchase, tap Restore purchase.'); }, 8000);
+}
+function restorePro(){
+  if(!billingAvailable()){ setBuyStatus('App Store isn\'t available here — open BreathOnce from App Store to restore.'); return; }
+  setBuyStatus('Checking App Store for your purchase…');
+  try{ BillingBridge.restore(); }catch(e){}
+  if(buyWatch) clearTimeout(buyWatch);
+  buyWatch = setTimeout(()=>{ if(!purchaseOwned())
+    setBuyStatus('No purchase found yet. If you just bought Pro, give Play a moment and tap Restore again.'); }, 8000);
+}
+$('btn-buy').addEventListener('click', buyPro);
+$('btn-buy2').addEventListener('click', buyPro);
+$('btn-restore').addEventListener('click', restorePro);
+$('btn-restore2').addEventListener('click', restorePro);
+window.__onNativeResume = function(){ if(billingAvailable()){ try{ BillingBridge.refresh(); }catch(e){} } };
+
+/* ================= custom pattern editor ================= */
+let ceId = null, cePhases = [4,0,4,0];
+function openCustomEditor(id){
+  ceId = id;
+  const c = id ? S.customs.find(x=>x.id===id) : null;
+  cePhases = c ? c.phases.slice() : [4,0,4,0];
+  $('ce-title').textContent = c ? 'Edit pattern' : 'New pattern';
+  $('ce-name').value = c ? c.name : '';
+  $('ce-delete').classList.toggle('hidden', !c);
+  $('ce-err').textContent = '';
+  syncCe(); go('customedit');
+}
+function syncCe(){
+  cePhases.forEach((v,i)=>{ $('ce-v'+i).textContent = v; });
+  const cyc = cePhases.reduce((a,b)=>a+b,0);
+  $('ce-cycle').textContent = 'One breath takes ' + cyc + ' seconds' + (cyc > 0 ? ' — about ' + Math.round(600/cyc)/10 + ' breaths a minute.' : '.');
+}
+document.querySelectorAll('#v-customedit [data-step]').forEach(b=>b.addEventListener('click', ()=>{
+  const parts = b.dataset.step.split(','); const i = Number(parts[0]), d = Number(parts[1]);
+  cePhases[i] = Math.min(30, Math.max(0, Math.round((cePhases[i] + d)*2)/2)); syncCe();
+}));
+$('ce-save').addEventListener('click', ()=>{
+  const name = $('ce-name').value.trim();
+  if(!name){ $('ce-err').textContent = 'Give the pattern a name.'; return; }
+  if(cePhases[0] <= 0 || cePhases[2] <= 0){ $('ce-err').textContent = 'The in-breath and out-breath both need at least half a second.'; return; }
+  if(ceId){ const c = S.customs.find(x=>x.id===ceId); if(c){ c.name = name; c.phases = cePhases.slice(); } }
+  else S.customs.push({ id: uid(), name, phases: cePhases.slice() });
+  save(); back(); toast('Pattern saved');
+});
+$('ce-delete').addEventListener('click', ()=>{
+  if(!ceId || !confirm('Delete this custom pattern?')) return;
+  S.customs = S.customs.filter(x=>x.id !== ceId); save(); back(); toast('Pattern deleted');
+});
+function renderCustoms(){
+  const wrap = $('customs-list'); wrap.innerHTML = '';
+  if(!S.customs.length) wrap.innerHTML = '<p class="small">No custom patterns yet.</p>';
+  S.customs.forEach(c=>{
+    const b = document.createElement('button'); b.className = 'row'; b.setAttribute('data-custom-row', c.id);
+    b.innerHTML = '<div class="grow"><b>' + esc(c.name) + '</b><div class="meta">' + c.phases.map((v,i)=> v>0 ? PHASE_NAMES[i] + ' ' + v + 's' : '').filter(Boolean).join(' · ') + '</div></div>' +
+      '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg>';
+    b.addEventListener('click', ()=>openCustomEditor(c.id));
+    wrap.appendChild(b);
+  });
+}
+$('btn-new-custom2').addEventListener('click', ()=>openCustomEditor(null));
+
+/* ================= programs ================= */
+function renderPrograms(){
+  const wrap = $('programs-list'); wrap.innerHTML = '';
+  BUILTIN_PROGRAMS.forEach(pg=>{
+    const r = document.createElement('div'); r.className = 'sess';
+    r.innerHTML = '<div class="grow"><b>' + esc(pg.name) + '</b> <span class="freetag">BUILT-IN</span><div class="meta">' +
+      pg.steps.map(s=>{ const p = patternById(s.pid); return p ? esc(p.name) + ' ' + s.min + 'm' : '?'; }).join(' → ') + '</div></div>';
+    const play = document.createElement('button'); play.className = 'btn sm primary'; play.textContent = 'Start';
+    play.addEventListener('click', ()=>startProgram(pg));
+    r.appendChild(play); wrap.appendChild(r);
+  });
+  S.programs.forEach(pg=>{
+    const r = document.createElement('div'); r.className = 'sess'; r.setAttribute('data-program-row', pg.id);
+    r.innerHTML = '<div class="grow"><b>' + esc(pg.name) + '</b><div class="meta">' +
+      pg.steps.map(s=>{ const p = patternById(s.pid); return p ? esc(p.name) + ' ' + s.min + 'm' : '(missing pattern)'; }).join(' → ') + '</div></div>';
+    const play = document.createElement('button'); play.className = 'btn sm primary'; play.textContent = 'Start';
+    play.addEventListener('click', ()=>startProgram(pg));
+    const edit = document.createElement('button'); edit.className = 'btn sm'; edit.textContent = 'Edit';
+    edit.addEventListener('click', ()=>openProgramEditor(pg.id));
+    r.appendChild(play); r.appendChild(edit); wrap.appendChild(r);
+  });
+  if(!S.programs.length) wrap.innerHTML += '<p class="small" style="margin-top:10px">No custom programs yet — build one from your favourite patterns.</p>';
+}
+let peId = null, peSteps = [];
+function openProgramEditor(id){
+  peId = id;
+  const pg = id ? S.programs.find(x=>x.id===id) : null;
+  peSteps = pg ? pg.steps.map(s=>({ pid:s.pid, min:s.min })) : [{ pid:'box', min:2 }];
+  $('pe-title').textContent = pg ? 'Edit program' : 'New program';
+  $('pe-name').value = pg ? pg.name : '';
+  $('pe-delete').classList.toggle('hidden', !pg);
+  $('pe-err').textContent = '';
+  const sel = $('pe-add-pattern'); sel.innerHTML = '';
+  allPatterns().forEach(p=>{ const o = document.createElement('option'); o.value = p.id; o.textContent = p.name; sel.appendChild(o); });
+  syncPe(); go('programedit');
+}
+function syncPe(){
+  const wrap = $('pe-steps'); wrap.innerHTML = '';
+  peSteps.forEach((s, i)=>{
+    const p = patternById(s.pid);
+    const r = document.createElement('div'); r.className = 'sess';
+    r.innerHTML = '<div class="grow"><b>' + (i+1) + '. ' + esc(p ? p.name : '(missing)') + '</b><div class="meta">' + s.min + ' minutes</div></div>';
+    const minus = document.createElement('button'); minus.className = 'btn sm'; minus.textContent = '−1m';
+    minus.addEventListener('click', ()=>{ s.min = Math.max(1, s.min-1); syncPe(); });
+    const plus = document.createElement('button'); plus.className = 'btn sm'; plus.textContent = '+1m';
+    plus.addEventListener('click', ()=>{ s.min = Math.min(60, s.min+1); syncPe(); });
+    const del = document.createElement('button'); del.className = 'iconbtn'; del.setAttribute('aria-label','Remove step');
+    del.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>';
+    del.addEventListener('click', ()=>{ peSteps.splice(i,1); syncPe(); });
+    r.appendChild(minus); r.appendChild(plus); r.appendChild(del); wrap.appendChild(r);
+  });
+  $('pe-total').textContent = 'Total: ' + peSteps.reduce((a,s)=>a+s.min,0) + ' minutes.';
+}
+$('pe-add').addEventListener('click', ()=>{
+  if(peSteps.length >= 12){ $('pe-err').textContent = 'A program can have at most 12 steps.'; return; }
+  peSteps.push({ pid: $('pe-add-pattern').value, min: 2 }); syncPe();
+});
+$('pe-save').addEventListener('click', ()=>{
+  const name = $('pe-name').value.trim();
+  if(!name){ $('pe-err').textContent = 'Give the program a name.'; return; }
+  if(!peSteps.length){ $('pe-err').textContent = 'Add at least one step.'; return; }
+  if(peId){ const pg = S.programs.find(x=>x.id===peId); if(pg){ pg.name = name; pg.steps = peSteps.slice(); } }
+  else S.programs.push({ id: uid(), name, steps: peSteps.slice() });
+  save(); back(); toast('Program saved');
+});
+$('pe-delete').addEventListener('click', ()=>{
+  if(!peId || !confirm('Delete this program?')) return;
+  S.programs = S.programs.filter(x=>x.id !== peId); save(); back(); toast('Program deleted');
+});
+$('btn-new-program').addEventListener('click', ()=>openProgramEditor(null));
+
+/* ================= init ================= */
+applySettings();
+refreshEntitlement();
+navStack = [{ view: S.settings.openOn === 'breathe' ? 'breathe' : 'home', scroll: 0 }];
+show();
+if(billingAvailable()){ try{ BillingBridge.refresh(); }catch(e){} }
+/* Harness/QC surface (also used by the in-app self-checks): */
+window.BO = { get state(){ return S; }, get pro(){ return isPro; },
+  patterns: PATTERNS, buildPlan, startSession, startProgram, elapsedNow,
+  streakInfo, totals, go, back, tabTo, curView };
+</script>
+</body>
+</html>

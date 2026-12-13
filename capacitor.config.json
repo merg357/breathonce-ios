@@ -1,0 +1,8 @@
+{
+  "appId": "com.mergifystudios.breathonce",
+  "appName": "BreathOnce",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
