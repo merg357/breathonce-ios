@@ -1,13 +1,10 @@
-# BreathOnce — App Store Connect listing pack (PREPARED, not submitted)
+# BreathOnce — App Store Connect listing pack (paid-upfront copy, 2026-12-24)
 
-Copy mirrors the live Google Play listing for the same app (source:
-`/home/hatch/workspace/google-play-apps/breathwork-timer/release/listing/listing-text.md`),
-with store wording adapted for the App Store. Pricing parity verified
-2026-12-13 from the shipped core + BUILD-RECORD: FREE (Box, 4-7-8,
-Coherent and Equal patterns, full session log and streaks — the timer
-and log are never paywalled) + $0.99 `pro_unlock` IAP (Triangle +
-Extended Exhale patterns, custom patterns, programs, full stats,
-CSV export, backup & restore).
+Copy mirrors the live Google Play listing for the same app, with store
+wording adapted for the App Store. Pricing verified 2026-12-24 from the
+shipped UNLOCKED core: $0.99 PAID-UPFRONT — every feature included
+(all patterns, custom patterns, programs, full stats, export/backup).
+NO in-app purchases.
 
 ## Identity
 - **Name:** `BreathOnce: Breathwork Timer` (26 — exact Play title parity)
@@ -15,7 +12,7 @@ CSV export, backup & restore).
 - **Bundle ID:** com.mergifystudios.breathonce
 - **SKU:** breathonce-ios
 - **Categories:** Health & Fitness (primary) — Play: Health & Fitness
-- **Price:** Free app + one $0.99 non-consumable IAP `pro_unlock` (StoreKit product `breathonce_pro_unlock`, submitted with the version; paywall screenshot in the review pack). No subscriptions.
+- **Price:** $0.99 paid download. No IAP, no subscriptions, no ads.
 - **Age rating:** expected 4+ (questionnaire at submission; no objectionable content).
 
 ## Promotional text (170 chars)
@@ -26,25 +23,32 @@ A breathing timer. Nothing else.
 
 BreathOnce paces your breathing with a calm visual guide, gentle taps and soft tones. Pick a pattern, pick a length, and follow the circle — it grows as you breathe in and shrinks as you breathe out.
 
-PATTERNS (free, forever)
+PATTERNS
 • Box Breathing (4-4-4-4) — the steadying classic for calm and focus
 • 4-7-8 Relaxing Breath — the long out-breath people reach for before sleep
 • Coherent Breathing (5.5-5.5) — a slow, even everyday rhythm
 • Equal Breathing (4-4) — the simplest reset there is
+• Triangle and Extended Exhale — two more patterns for shaping the practice
 
 Every session is written to your on-device log, and your day streak builds quietly in the background. Sessions run by minutes, by breath count, or open-ended. The screen stays awake, and taps plus tones mark every phase change, so eyes-closed practice works too.
 
-PRO — $0.99, ONCE (no subscription, no trial, no account)
-• Two more patterns: Triangle and Extended Exhale
+ALSO INCLUDED
 • Custom patterns with your own in / hold / out / hold timings
 • Programs that chain patterns into one guided session
 • Full stats: 14-day chart, per-pattern totals, best streak
 • Export your log as CSV and back up everything as a file you own
 
+ONE PRICE, EVERYTHING INCLUDED
+BreathOnce is a paid app, bought once at download for $0.99. Every feature is unlocked from the first open. There are no in-app purchases, no subscription, and no features held back behind a second paywall. What you buy is the whole app.
+
 THE HONEST PART
 BreathOnce has no account, no ads, no tracking, and no cloud — your practice never leaves your phone. It cannot lock you out, because there is nothing to log into.
 
 BreathOnce is a wellness timer, not a medical device. Practise seated or lying down, keep every breath comfortable, and stop if you feel dizzy or unwell. Never practise breath holds in or near water.
+
+Made by Mergify Studios — small, focused tools that respect the people who use them.
+
+Questions: support@mergifystudios.com
 
 ## Keywords (100 chars)
 breathing timer,box breathing,4-7-8,breathwork,paced breathing,calm,sleep,focus,breath pacer
@@ -60,10 +64,7 @@ device. Declare "Data Not Collected" at submission.
 
 ## App Review Information
 - **Sign-in required:** No.
-- **Notes:** see the app's BUILD-RECORD-IOS.md for the bridge surface and
-  the iOS cuts applied to the core (promo-code entry removed on iOS per
-  the fleet ruling; the timer and log are never paywalled; Pro is the
-  $0.99 non-consumable `pro_unlock`). Safety discipline: the app is a
-  wellness timer, not a medical device; in-app safety copy (practise
-  seated/lying down, stop if dizzy, never practise breath holds in or
-  near water) is carried verbatim from the Android build.
+- **Notes:** Paid-upfront build — no paywall, no IAP, nothing held back;
+  all patterns, custom patterns, programs, stats and export are
+  unlocked. Wellness timer, not a medical device (stated in the app).
+  Fully offline; no data collected.

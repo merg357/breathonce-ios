@@ -213,10 +213,10 @@ ol.howto b{color:var(--on-surface)}
     <p><b>Safety, plainly:</b> BreathOnce is a wellness timer, not a medical device. Practice seated or lying down, keep every breath comfortable, and stop if you feel dizzy or unwell. Never practise breath holds in or near water.</p>
   </div>
   <div class="card">
-    <h3>Free vs Pro — the honest split</h3>
-    <p><b>Free, forever:</b> the four core patterns (Box, 4-7-8, Coherent, Equal), the full timer with visual pacing, haptics and tones, your complete session log, and your streak. The timer itself is never paywalled and never limited.</p>
-    <p><b>Pro — $0.99, once:</b> two extra patterns (Triangle, Extended Exhale), custom patterns you design yourself, guided programs that chain patterns into one session, the full stats view, and export/backup of your log as plain files you own. One payment, yours for good — no subscription, no trial, no account.</p>
-    <button class="btn mt" id="cta-pro">See Pro</button>
+    <h3>Everything is included</h3>
+    <p><b>The timer:</b> the four core patterns (Box, 4-7-8, Coherent, Equal), the full timer with visual pacing, haptics and tones, your complete session log, and your streak. The timer itself is never limited.</p>
+    <p><b>Also included:</b> two extra patterns (Triangle, Extended Exhale), custom patterns you design yourself, guided programs that chain patterns into one session, the full stats view, and export/backup of your log as plain files you own. No subscription, no in-app purchases, no account.</p>
+    <button class="btn mt" id="cta-pro">What&rsquo;s included</button>
   </div>
   <div class="card">
     <h3>How to use BreathOnce</h3>
@@ -330,17 +330,13 @@ ol.howto b{color:var(--on-surface)}
 <section class="view" id="v-more">
   <h2 style="font-size:var(--fs-title)">More</h2>
   <div class="card" id="pro-state-card">
-    <h3 id="pro-state-title">BreathOnce is Free</h3>
-    <p id="pro-state-sub">Pro adds custom patterns, programs, full stats and export — $0.99 once, no subscription.</p>
-    <div id="pro-buy-row">
-      <button class="btn primary mt" id="btn-buy">Unlock Pro — $0.99</button>
-      <button class="btn mt" id="btn-restore">Restore purchase</button>
-      <p class="status-line" id="buy-status"></p>
-    </div>
+    <h3 id="pro-state-title">Everything is included</h3>
+    <p id="pro-state-sub">Everything is unlocked in this paid edition — custom patterns, programs, stats, export and backup.</p>
+    <div id="pro-buy-row" style="display:none"></div>
   </div>
   <button class="row" id="row-guide"><div class="grow"><b>Guide</b><div class="meta">Every pattern and screen, explained in plain words</div></div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
-  <button class="row" id="row-customs"><div class="grow"><b>Custom patterns</b> <span class="protag">PRO</span><div class="meta">Design your own phase timings</div></div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
-  <button class="row" id="row-programs"><div class="grow"><b>Programs</b> <span class="protag">PRO</span><div class="meta">Chained patterns in one guided session</div></div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button class="row" id="row-customs"><div class="grow"><b>Custom patterns</b><div class="meta">Design your own phase timings</div></div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button class="row" id="row-programs"><div class="grow"><b>Programs</b><div class="meta">Chained patterns in one guided session</div></div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
   <div class="sec">Settings</div>
   <div class="card" style="padding:4px 16px">
     <button class="toggle" id="tg-haptics" role="switch" aria-checked="true"><div class="grow"><b>Haptic taps</b><div class="meta">A soft vibration at each phase change</div></div><span class="sw"></span></button>
@@ -368,13 +364,13 @@ ol.howto b{color:var(--on-surface)}
   <div class="guide-sec"><h4>4-7-8 Relaxing Breath (4 · 7 · 8 · –)</h4><p>In through the nose for 4, hold for 7, out slowly for 8. The long out-breath is the point. Often used before sleep. The hold is long — if 7 feels like a strain, shorten your practice with a different pattern and come back to it.</p></div>
   <div class="guide-sec"><h4>Coherent Breathing (5.5 · – · 5.5 · –)</h4><p>A slow, even rhythm of about five and a half breaths a minute, with no holds. Gentle and sustainable for longer sessions; a good everyday practice.</p></div>
   <div class="guide-sec"><h4>Equal Breathing (4 · – · 4 · –)</h4><p>Matched in and out breaths with no holds. The simplest pattern in the app — good for a first session or a short reset.</p></div>
-  <div class="guide-sec"><h4>Triangle &amp; Extended Exhale (Pro)</h4><p>Triangle (4 · 4 · 4 · –) adds a held breath after the in-breath. Extended Exhale (4 · – · 8 · –) doubles the out-breath, which many people find deeply settling.</p></div>
+  <div class="guide-sec"><h4>Triangle &amp; Extended Exhale</h4><p>Triangle (4 · 4 · 4 · –) adds a held breath after the in-breath. Extended Exhale (4 · – · 8 · –) doubles the out-breath, which many people find deeply settling.</p></div>
   <div class="guide-sec"><h4>The session screen</h4><p>The big number counts down the seconds left in the current phase; the label above it names the phase; “Breath n of N” counts cycles. The bar underneath shows the whole session's progress. Pause freezes the clock exactly where it is; End finishes early — sessions of 20 seconds or more are still written to your log, marked as ended early.</p></div>
   <div class="guide-sec"><h4>Haptics and tones</h4><p>Each phase change brings a short tap and, if tones are on, a soft note — a higher one for the in-breath, a lower one for the out-breath. Both can be switched off in More → Settings. The screen stays awake during a session so the pacing never sleeps.</p></div>
   <div class="guide-sec"><h4>Custom patterns (Pro)</h4><p>Design your own: a name and four numbers (in, hold, out, hold), each from 0 to 30 seconds in half-second steps. A phase set to 0 is skipped. Custom patterns appear on the Breathe tab alongside the built-ins and can be used in programs.</p></div>
   <div class="guide-sec"><h4>Programs (Pro)</h4><p>A program chains patterns into one session — two minutes of coherent breathing flowing into four minutes of 4-7-8, for example. Three programs are built in; you can also build your own from any patterns, built-in or custom. A finished program is logged as one session.</p></div>
-  <div class="guide-sec"><h4>Your log and streak</h4><p>Every session of 20 seconds or more is logged with its pattern, length and breath count. Your streak counts consecutive days with at least one logged session; a streak stays alive through today if you practised yesterday. History shows the whole log; the Stats view (Pro) charts your last 14 days and your per-pattern totals.</p></div>
-  <div class="guide-sec"><h4>Pro</h4><p>Pro is a single $0.99 purchase — no subscription, ever. Pay once and Pro stays on for good on this device. Restoring purchases brings a purchase back; it never takes anything away. Your backup file carries your log, patterns, programs and settings — your purchase itself is kept for you by the App Store.</p></div>
+  <div class="guide-sec"><h4>Your log and streak</h4><p>Every session of 20 seconds or more is logged with its pattern, length and breath count. Your streak counts consecutive days with at least one logged session; a streak stays alive through today if you practised yesterday. History shows the whole log; the Stats view charts your last 14 days and your per-pattern totals.</p></div>
+  <div class="guide-sec"><h4>Full edition</h4><p>BreathOnce is a paid app, bought once at download — every pattern, program, the stats view, export and backup are included, with no subscription and no in-app purchases. Your backup file carries your log, patterns, programs and settings.</p></div>
   <div class="guide-sec"><h4>Export and backup (Pro)</h4><p>Export writes your session log as a CSV file. Backup writes everything — log, custom patterns, programs, settings — as one JSON file. Restore reads a backup file back in; the file is checked completely before anything is replaced, and a broken file changes nothing.</p></div>
   <div class="guide-sec"><h4>Safety and your data</h4><p>Practise seated or lying down. Keep every breath and hold comfortable; if you feel dizzy, light-headed or unwell, stop and breathe normally. Never practise breath holds in or near water, and never while driving. BreathOnce is a wellness timer, not a medical device, and it is not a treatment for any condition. All of your data stays on this phone — the app holds no internet permission.</p></div>
 </section>
@@ -382,18 +378,15 @@ ol.howto b{color:var(--on-surface)}
 <!-- ============ PRO ============ -->
 <section class="view" id="v-pro">
   <div class="backbar"><button class="backbtn" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span>Back</span></button></div>
-  <h2 style="font-size:var(--fs-title)">BreathOnce Pro</h2>
+  <h2 style="font-size:var(--fs-title)">What&rsquo;s included</h2>
   <div class="card">
-    <h3>What Pro adds</h3>
+    <h3>Included in this edition</h3>
     <p>• Two more patterns: <b>Triangle</b> and <b>Extended Exhale</b>.<br>• <b>Custom patterns</b> — your own phase timings, saved on the Breathe tab.<br>• <b>Programs</b> — patterns chained into one guided session, three built in plus your own.<br>• <b>Full stats</b> — 14-day chart, per-pattern totals, best streak, averages.<br>• <b>Export &amp; backup</b> — your log as CSV, everything as a JSON backup you own.</p>
-    <p>The free timer is never limited: all four core patterns, the full log and your streak are free forever. Pro is for people who want to shape the practice.</p>
+    <p>The timer is never limited: all four core patterns, the full log and your streak are all included — this edition is for people who want to shape the practice.</p>
   </div>
   <div class="card">
-    <h3>$0.99 — once</h3>
-    <p>No subscription, no trial, no renewal. Pay once and Pro is yours for good.</p>
-    <button class="btn primary block mt" id="btn-buy2">Unlock Pro — $0.99</button>
-    <button class="btn block mt" id="btn-restore2">Restore purchase</button>
-    <p class="status-line" id="buy-status2"></p>
+    <h3>One price, everything included</h3>
+    <p>BreathOnce is a paid app, bought once at download. No subscription, no in-app purchases, nothing held back.</p>
   </div>
 </section>
 
@@ -616,11 +609,11 @@ function renderBreathe(){
     b.setAttribute('data-pattern', p.id);
     const locked = !p.free && !isPro;
     b.innerHTML = '<span class="dot">' + p.phases.filter(x=>x>0).join('·') + '</span><span class="grow" style="flex:1;min-width:0">' +
-      '<h4>' + esc(p.name) + (p.free ? '<span class="freetag">FREE</span>' : '<span class="protag">PRO</span>') + '</h4>' +
+      '<h4>' + esc(p.name) + '</h4>' +
       '<span class="meta">' + esc(p.tag) + ' — ' + esc(p.desc) + '</span>' +
       '<span class="phases">' + phaseChips(p) + '</span></span>';
     b.addEventListener('click', ()=>{
-      if(locked){ go('pro'); toast('That pattern is part of Pro'); return; }
+      if(locked){ go('pro'); toast('Included in this edition'); return; }
       selPattern = p.id; renderBreathe();
     });
     list.appendChild(b);
@@ -641,7 +634,7 @@ function renderBreathe(){
       '<span class="meta">' + pg.steps.map(s=>{ const p = patternById(s.pid); return p ? esc(p.name) + ' ' + s.min + 'm' : '?'; }).join(' → ') +
       ' · ' + total + ' min total</span></span>';
     b.addEventListener('click', ()=>{
-      if(!isPro){ go('pro'); toast('Programs are part of Pro'); return; }
+      if(!isPro){ go('pro'); toast('Included in this edition'); return; }
       startProgram(pg);
     });
     pl.appendChild(b);
@@ -663,7 +656,7 @@ $('btn-start').addEventListener('click', ()=>{
   const d = DURATIONS.find(x=>x.k===selDur);
   startSession([{ pattern:p, dur:d }], p.name);
 });
-$('btn-new-custom').addEventListener('click', ()=>{ if(!isPro){ go('pro'); toast('Custom patterns are part of Pro'); return; } openCustomEditor(null); });
+$('btn-new-custom').addEventListener('click', ()=>{ if(!isPro){ go('pro'); toast('Included in this edition'); return; } openCustomEditor(null); });
 </script>
 <script>
 /* ================= session engine =================
@@ -850,7 +843,7 @@ function renderHistory(){
     row.appendChild(del); list.appendChild(row);
   });
 }
-$('row-stats').addEventListener('click', ()=>{ if(!isPro){ go('pro'); toast('Stats are part of Pro'); return; } go('stats'); });
+$('row-stats').addEventListener('click', ()=>{ if(!isPro){ go('pro'); toast('Included in this edition'); return; } go('stats'); });
 function renderStats(){
   const bars = $('stats-bars'), labels = $('stats-barlabels'); bars.innerHTML = ''; labels.innerHTML = '';
   const days = [];
@@ -879,7 +872,7 @@ function renderStats(){
   if(!Object.keys(byName).length) wrap.innerHTML = '<p class="small">No sessions yet — your per-pattern totals will appear here.</p>';
 }
 
-/* ---------- export / backup / restore (Pro) ---------- */
+/* ---------- export / backup / restore ---------- */
 function download(name, text){
   const blob = new Blob([text], { type:'text/plain' });
   const a = document.createElement('a');
@@ -888,7 +881,7 @@ function download(name, text){
   setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
 }
 $('btn-export-csv').addEventListener('click', ()=>{
-  if(!isPro){ go('pro'); toast('Export is part of Pro'); return; }
+  if(!isPro){ go('pro'); toast('Included in this edition'); return; }
   const rows = [['date','time','pattern','planned_seconds','actual_seconds','breaths','completed']];
   S.sessions.forEach(s=>{ const d = new Date(s.ts);
     rows.push([dateStr(s.ts), d.toLocaleTimeString(), '"' + s.name.replace(/"/g,'""') + '"', s.plannedSec, s.actualSec, s.cycles, s.completed ? 'yes' : 'no']); });
@@ -896,7 +889,7 @@ $('btn-export-csv').addEventListener('click', ()=>{
   toast('Log exported as CSV');
 });
 $('btn-backup').addEventListener('click', ()=>{
-  if(!isPro){ go('pro'); toast('Backup is part of Pro'); return; }
+  if(!isPro){ go('pro'); toast('Included in this edition'); return; }
   const payload = { app:'breathonce', version:1, exportedAt:new Date().toISOString(), data:S };
   download('breathonce-backup.json', JSON.stringify(payload, null, 2));
   toast('Backup saved');
@@ -911,7 +904,7 @@ function validateBackup(o){
 $('restore-file').addEventListener('change', (ev)=>{
   const f = ev.target.files && ev.target.files[0]; ev.target.value = '';
   if(!f) return;
-  if(!isPro){ go('pro'); toast('Restore is part of Pro'); return; }
+  if(!isPro){ go('pro'); toast('Included in this edition'); return; }
   const r = new FileReader();
   r.onload = ()=>{
     let o; try{ o = JSON.parse(r.result); }catch(e){ $('restore-status').textContent = 'That file is not a BreathOnce backup.'; return; }
@@ -927,7 +920,7 @@ $('restore-file').addEventListener('change', (ev)=>{
 </script>
 <script>
 /* ================= more / settings / entitlement ================= */
-function purchaseOwned(){ try{ return localStorage.getItem(LSPRO) === '1'; }catch(e){ return false; } }
+function purchaseOwned(){ return true; } /* UNLOCKED full edition (2026-12-24): paid-upfront build, entitlement pinned — no IAP exists in this app */
 function refreshEntitlement(){
   isPro = purchaseOwned();
   renderProState();
@@ -935,14 +928,9 @@ function refreshEntitlement(){
 function renderProState(){
   const t = $('pro-state-title'), sub = $('pro-state-sub');
   if(!t) return;
-  if(isPro){
-    t.textContent = 'Pro is on';
-    sub.textContent = 'Everything is unlocked on this device — custom patterns, programs, stats, export and backup. Thank you.';
-  } else {
-    t.textContent = 'BreathOnce is Free';
-    sub.textContent = 'Pro adds custom patterns, programs, full stats and export — $0.99 once, no subscription.';
-  }
-  $('pro-buy-row').style.display = isPro ? 'none' : 'block';
+  t.textContent = 'Everything is included';
+  sub.textContent = 'Everything is unlocked in this paid edition — custom patterns, programs, stats, export and backup. Thank you.';
+  const row = $('pro-buy-row'); if(row) row.style.display = 'none';
 }
 function renderMore(){ refreshEntitlement(); syncToggles(); }
 function syncToggles(){
@@ -961,8 +949,8 @@ bindToggle('tg-openon', ()=>{ S.settings.openOn = S.settings.openOn === 'breathe
 function applyTheme(){ document.documentElement.setAttribute('data-theme', S.settings.theme); }
 function applySettings(){ applyTheme(); }
 $('row-guide').addEventListener('click', ()=>go('guide'));
-$('row-customs').addEventListener('click', ()=>{ if(!isPro){ go('pro'); toast('Custom patterns are part of Pro'); return; } go('customs'); });
-$('row-programs').addEventListener('click', ()=>{ if(!isPro){ go('pro'); toast('Programs are part of Pro'); return; } go('programs'); });
+$('row-customs').addEventListener('click', ()=>{ if(!isPro){ go('pro'); toast('Included in this edition'); return; } go('customs'); });
+$('row-programs').addEventListener('click', ()=>{ if(!isPro){ go('pro'); toast('Included in this edition'); return; } go('programs'); });
 $('btn-erase').addEventListener('click', ()=>{
   if(!confirm('Erase ALL BreathOnce data on this phone — log, custom patterns, programs and settings?')) return;
   if(!confirm('Really erase? This cannot be undone.')) return;
@@ -975,34 +963,10 @@ $('btn-erase').addEventListener('click', ()=>{
 let billState = { status:'unknown', owned:false, price:null };
 let buyWatch = null;
 function setBuyStatus(msg){ ['buy-status','buy-status2'].forEach(id=>{ const el = $(id); if(el) el.textContent = msg; }); }
-window.__onBilling = function(json){
-  try{ billState = JSON.parse(json); }catch(e){ return; }
-  if(billState.owned){ try{ localStorage.setItem(LSPRO,'1'); }catch(e){} }
-  refreshEntitlement();
-  if(billState.owned){ setBuyStatus('Pro is on — thank you!'); if(buyWatch){ clearTimeout(buyWatch); buyWatch = null; } }
-};
+window.__onBilling = function(json){ /* UNLOCKED full edition: no IAP; billing callbacks are inert. */ };
 function billingAvailable(){ return typeof window.BillingBridge !== 'undefined'; }
-function buyPro(){
-  if(!billingAvailable()){ setBuyStatus('App Store isn\'t available here — nothing was charged. Open BreathOnce from App Store to unlock Pro.'); return; }
-  setBuyStatus('Opening App Store checkout…');
-  try{ BillingBridge.buy(); }catch(e){ setBuyStatus('App Store didn\'t respond — nothing was charged. Check your connection and try again.'); return; }
-  if(buyWatch) clearTimeout(buyWatch);
-  buyWatch = setTimeout(()=>{ if(!purchaseOwned())
-    setBuyStatus('App Store didn\'t respond — nothing was charged. If you completed a purchase, tap Restore purchase.'); }, 8000);
-}
-function restorePro(){
-  if(!billingAvailable()){ setBuyStatus('App Store isn\'t available here — open BreathOnce from App Store to restore.'); return; }
-  setBuyStatus('Checking App Store for your purchase…');
-  try{ BillingBridge.restore(); }catch(e){}
-  if(buyWatch) clearTimeout(buyWatch);
-  buyWatch = setTimeout(()=>{ if(!purchaseOwned())
-    setBuyStatus('No purchase found yet. If you just bought Pro, give Play a moment and tap Restore again.'); }, 8000);
-}
-$('btn-buy').addEventListener('click', buyPro);
-$('btn-buy2').addEventListener('click', buyPro);
-$('btn-restore').addEventListener('click', restorePro);
-$('btn-restore2').addEventListener('click', restorePro);
-window.__onNativeResume = function(){ if(billingAvailable()){ try{ BillingBridge.refresh(); }catch(e){} } };
+/* UNLOCKED full edition: buy/restore buttons and the purchase path do not exist in this build. */
+window.__onNativeResume = function(){};
 
 /* ================= custom pattern editor ================= */
 let ceId = null, cePhases = [4,0,4,0];
@@ -1126,7 +1090,7 @@ applySettings();
 refreshEntitlement();
 navStack = [{ view: S.settings.openOn === 'breathe' ? 'breathe' : 'home', scroll: 0 }];
 show();
-if(billingAvailable()){ try{ BillingBridge.refresh(); }catch(e){} }
+/* UNLOCKED: no billing refresh. */
 /* Harness/QC surface (also used by the in-app self-checks): */
 window.BO = { get state(){ return S; }, get pro(){ return isPro; },
   patterns: PATTERNS, buildPlan, startSession, startProgram, elapsedNow,
